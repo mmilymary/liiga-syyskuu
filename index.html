@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liigan syyskuu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;0,900;1,600&family=Oswald:wght@500;600&family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;600&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool dressed as a 1960s hockey night
+   IDEA a vintage arena: grainy jersey-red poster up top, ice below, black bulb scoreboards hung over it, the SQL typed on a paper game sheet
+   PICTURE the hanging main board for the chosen match, every match below as its own small board
+   COLOUR jersey red, ice cream white, blue-line blue as support, black boards with amber bulbs and red penalty digits
+   TYPE Playfair Display for the poster headline, Oswald for board labels, DotGothic16 for the bulbs, Courier Prime for the game sheet
+   LAYOUT red poster band, ice band with tabs and boards, paper sheet for SQL; phone stacks */
+:root{color-scheme:light;--red:#8f1a20;--red2:#6e1217;--red3:#5a0e12;--ice:#efeae0;--ice2:#e4ddd0;--blue:#2b4a8b;--ink:#1d1414;--dim:#6b5d58;--bd:#0b0b0c;--amb:#ffb21e;--ambo:#2a1d06;--pen:#ff3b2a;--wht:#f7f3ea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ice);color:var(--ink)}
+body{font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.grain{position:relative;isolation:isolate}
+.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:900;line-height:.95;margin:0;letter-spacing:-.01em}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;background:#980e18;color:var(--wht)}
+.art{position:relative;aspect-ratio:1964/980;width:100%;}
+.art img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
+.over{position:relative;padding:30.5vw max(4vw,16px) 34px}
+.over .in{max-width:1240px;margin:0 auto}
+.over .hb{max-width:min(54%,640px)}
+.top h1{font-size:clamp(48px,7.6vw,118px);text-transform:uppercase;color:var(--wht);text-shadow:0 3px 0 #4a070c,0 0 24px rgba(40,4,6,.45);line-height:.86;letter-spacing:-.02em}
+.top h1 span{display:block;color:var(--amb)}
+.lede{margin:16px 0 0;max-width:44ch;color:#fbeae4;font-size:17px;text-shadow:0 1px 2px rgba(40,4,6,.5)}
+.cnt{margin-top:22px !important;display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cn{background:var(--bd);border:3px solid #2a2a2c;border-radius:4px;padding:8px 14px 6px;text-align:center;box-shadow:0 5px 0 #5e0a10}
+.cn b{display:block;font:400 34px/1 DotGothic16,monospace;color:var(--amb);text-shadow:0 0 10px rgba(255,178,30,.55)}
+.cn span{font:500 12px/1.5 Oswald,sans-serif;color:var(--wht);text-transform:uppercase;letter-spacing:.08em}
+.strip{background:var(--red3);display:flex;justify-content:safe center;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(4vw,16px)}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;padding:12px 7px 9px;min-height:48px;font:900 clamp(17px,1.7vw,26px)/1 "Playfair Display",serif;letter-spacing:.06em;color:#b8323a;transition:color .15s,border-color .15s}
+.strip button:hover{color:var(--wht)}
+.strip button[aria-pressed=true]{color:var(--amb);border-bottom-color:var(--amb)}
+.strip button:focus-visible{outline:2px solid var(--amb);outline-offset:-4px}
+.stripe{height:14px;background:linear-gradient(var(--wht) 0 4px,var(--blue) 4px 10px,var(--wht) 10px)}
+@media(max-width:820px){.art{aspect-ratio:auto;max-height:none}.art img{position:static;height:auto;object-fit:initial}.over{position:relative;margin-top:-14vw;padding:0 max(4vw,16px) 26px}.over .hb{max-width:none}}
+</style>
+<header class="top">
+  <div class="art">
+    <img src="hero2.jpg" alt="Vintage-tyylinen piirros ylhäältä: villapaitaiset pelaajat nojaavat vaihtoaition laitojen yli ja tervehtivät ohi luistelevaa joukkuetoveria punaisella jäällä." width="1964" height="1065">
+    <div class="over"><div class="in"><div class="hb">
+      <h1>Liigan <span>syyskuu</span></h1>
+      
+      <div class="cnt" aria-label="Aineisto">
+        <div class="cn"><b id="sJ">17</b><span>Joukkuetta</span></div>
+        <div class="cn"><b id="sO">70</b><span>Ottelua</span></div>
+        <div class="cn"><b id="sM">--</b><span>Maalia</span></div>
+      </div>
+    </div></div></div>
+  </div>
+  <nav class="strip" id="strip" aria-label="Valitse joukkue"></nav>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ice) 96%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid #cdbfae;padding-block:0}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:0 4px;align-items:stretch}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:16px 8px 13px;min-height:52px;cursor:pointer;color:var(--dim);font:500 13px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--red);border-bottom-color:var(--red)}
+.tg{display:flex;align-items:stretch;flex-wrap:wrap;gap:0 4px}
+.tg2{margin-left:auto;border-left:1px solid #cdbfae;padding-left:12px}
+@media(max-width:1440px) and (min-width:601px){.tg2{flex-basis:100%;margin-left:0;border-left:0;border-top:1px dashed #cdbfae;padding-left:0}}
+.tgl{align-self:center;margin-right:6px;font:500 11px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.tg2 .tgl{font:italic 600 18px "Playfair Display",serif;letter-spacing:0;text-transform:none}
+.pick{display:none;align-items:center;gap:10px;margin-left:auto;font:500 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+.pick.on{display:flex}
+select{background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 4px;min-height:44px;font:italic 600 19px "Playfair Display",serif;color:var(--red)}
+@media(max-width:600px){.ctl .wrap{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.tg{flex-wrap:nowrap;flex:none}.tg2{margin-left:8px}.tab{flex:none}.pick{flex:none;margin-left:0}}
+</style>
+<nav class="ctl band" aria-label="Kyselyt">
+  <div class="wrap" role="tablist" id="tabs"></div>
+</nav>
+
+<style>
+main{--cy:60px;--cr:clamp(150px,22vw,240px);background:radial-gradient(circle at 50% var(--cy),rgba(143,26,32,.2) 0 9px,transparent 10px),radial-gradient(circle at 50% var(--cy),transparent calc(var(--cr) - 3px),rgba(143,26,32,.15) calc(var(--cr) - 3px) calc(var(--cr) + 3px),transparent calc(var(--cr) + 4px)),linear-gradient(90deg,transparent calc(50% - 3px),rgba(143,26,32,.16) calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px)),var(--ice);background-repeat:no-repeat}
+main .wrap{display:grid;gap:22px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.head h2{font-size:clamp(32px,4vw,46px);color:var(--red)}
+.head p{margin:0;color:var(--dim);font-size:15px}
+.hs{background:var(--bd);border:4px solid #26262a;border-radius:4px;padding:6px;position:relative;box-shadow:0 14px 28px rgba(29,20,20,.28)}
+.scr{background:#060607;padding:12px 14px;display:grid;gap:8px;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1.3px);background-size:5px 5px}
+.lbl{display:flex;justify-content:space-between;gap:8px;font:500 13px/1 Oswald,sans-serif;color:var(--wht);text-transform:uppercase;letter-spacing:.08em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.tm{font:600 1em/1 Oswald,sans-serif;color:var(--wht);letter-spacing:.04em;white-space:nowrap}
+.tm.r{text-align:right}
+.tm.lo{color:#8f8a80}
+.dg{font-family:DotGothic16,monospace;line-height:1;white-space:nowrap;display:flex;gap:.25em;align-items:center}
+.n{position:relative;display:inline-block;width:2ch;text-align:right}
+.n::before{content:"88";position:absolute;inset:0;color:var(--ambo)}
+.n span{position:relative;color:var(--amb);text-shadow:0 0 10px rgba(255,178,30,.7)}
+.dash{color:#4a3510}
+.lights{display:flex;gap:12px;align-items:center}
+.lt{display:inline-flex;align-items:center;gap:5px;color:#8f8a80}
+.lt i{width:9px;height:9px;border-radius:50%;background:#2c0e0b;display:inline-block}
+.lt.on i{background:var(--pen);box-shadow:0 0 8px var(--pen)}
+.lt.on{color:var(--wht)}
+.tick{font:15px DotGothic16,monospace;color:var(--pen);text-shadow:0 0 8px rgba(255,59,42,.5);white-space:nowrap;letter-spacing:0;text-transform:none}
+.main{max-width:980px;margin:26px auto 0;width:100%}
+.main::before{content:"";position:absolute;left:18%;right:18%;top:-26px;height:22px;border-inline:3px solid #6b6660}
+.cap{background:linear-gradient(#2b2b2f,#141416);color:var(--wht);text-align:center;font:600 clamp(13px,1.6vw,16px)/1 Oswald,sans-serif;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px 8px;border-bottom:2px solid #000}
+.cap b{color:var(--amb);font-weight:600}
+.main .tm{font-size:clamp(34px,7vw,70px)}
+.main .dg{font-size:clamp(60px,12vw,124px)}
+.main .full{display:flex;justify-content:space-between;gap:10px;font:500 clamp(13px,1.8vw,17px) Oswald,sans-serif;color:#b9b2a6;text-transform:uppercase;letter-spacing:.06em}
+.main .scr{padding:clamp(14px,2.5vw,26px);gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.mini{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;transition:transform .15s}
+.mini:hover{transform:translateY(-3px)}
+.mini[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px var(--red),0 14px 28px rgba(29,20,20,.28)}
+.mini .tm{font-size:28px}
+.mini .dg{font-size:40px}
+.empty{color:var(--dim);padding:24px 0}
+.bars{padding:16px 18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.4em;gap:12px;align-items:center}
+.bar .t{font:600 18px Oswald,sans-serif;color:var(--wht);letter-spacing:.05em;white-space:nowrap}
+.bar i{display:block;height:16px;background:repeating-linear-gradient(90deg,var(--amb) 0 7px,transparent 7px 10px);filter:drop-shadow(0 0 4px rgba(255,178,30,.5))}
+.bar .v{font-family:DotGothic16,monospace;color:var(--amb);text-align:right;white-space:nowrap}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.big .dg{font-size:92px;justify-content:center}
+.big .lbl{justify-content:center;font-size:15px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px;margin-bottom:clamp(36px,5vw,56px)}
+.n.w{width:auto}
+.n.w::before{content:attr(data-g)}
+.trio .dg{font-size:clamp(48px,6vw,76px);justify-content:center}
+.trio .lbl{justify-content:center;font-size:15px}
+.trio .tick{text-align:center}
+.rhead{position:relative;background:#980e18;color:var(--wht);display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;gap:12px;min-height:clamp(190px,22vw,260px);padding:clamp(22px,3.4vw,40px) 18px 16px clamp(170px,33%,420px);overflow:hidden}
+.rhead h3{margin:0;font:900 clamp(40px,6.2vw,84px)/.95 "Playfair Display",serif;text-transform:uppercase;letter-spacing:.02em;color:var(--wht);text-shadow:0 2px 0 #4a070c}
+.rhead small{display:block;margin-top:10px;font:500 clamp(13px,1.4vw,17px) Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+.rhead img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:62%;object-fit:contain;object-position:left top;pointer-events:none}
+.rhead div{position:relative;z-index:1}
+@media(max-width:600px){.rhead{min-height:180px;padding:22px 12px 14px 55%}.rhead img{max-width:76%;height:100%}.rhead h3{font-size:clamp(18px,5.4vw,26px)}.rhead small{font-size:11px;letter-spacing:.1em}}
+.roster{background:#fbf6ea;box-shadow:0 1px 0 #d8ccb6,0 18px 36px rgba(29,20,20,.18)}
+.roster table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.roster caption{text-align:left;padding:14px 18px 6px;font:500 12px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.rwrap{overflow-x:auto}
+.roster th{font:500 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right;padding:8px 10px;border-bottom:1px solid #cdbfae}
+.roster td{padding:9px 10px;text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid #ece3d2}
+.roster th:nth-child(-n+3),.roster td:nth-child(-n+3){text-align:left}
+.roster td:nth-child(2){font:italic 600 17px "Playfair Display",serif;color:var(--ink);white-space:nowrap}
+.roster td:first-child{font-family:"Courier Prime",monospace;color:var(--dim)}
+.roster td.p{font-weight:700;color:var(--red)}
+.roster tr.mv td{background:#f3ecdd}
+@media(max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr) 4.4em}.bar .t{font-size:16px}.main::before{display:none}}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="head"><h2 id="vt">Ladataan…</h2><p id="vn"></p></div>
+    <div id="hero"></div>
+    <div id="out"><p class="empty" id="load">Ladataan SQLiteä selaimeen…</p></div>
+  </div>
+</main>
+
+<style>
+.sql{background:var(--ice2)}
+.sheet{position:relative;max-width:1000px;margin:0 auto;background:#fbf6ea;color:#22201c;padding:clamp(20px,3.5vw,44px);border-top:6px solid var(--red);box-shadow:0 1px 0 #d8ccb6,0 18px 36px rgba(29,20,20,.18);}
+.lh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-bottom:1px solid #cdbfae;padding-bottom:16px}
+.seal{width:64px;height:64px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center;font:900 20px/1 "Playfair Display",serif;color:var(--red);box-shadow:inset 0 0 0 3px #fbf6ea,inset 0 0 0 5px var(--red)}
+.lh h2{font-size:clamp(26px,3.6vw,40px);color:var(--red);text-transform:uppercase;letter-spacing:.02em}
+.lh small{display:block;font:500 13px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));margin:18px 0 22px;border-bottom:1px solid #cdbfae}
+.f{padding:4px 16px 14px 0}
+.f label,.f span.l{display:block;font:500 11px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.f b{display:block;font:italic 600 20px/1.3 "Playfair Display",serif;color:var(--ink);overflow-wrap:anywhere;margin-top:4px}
+.box{position:relative;background:#f3ecdd;border-left:3px solid var(--red)}
+.box .l{position:absolute;top:12px;left:18px;font:500 11px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+pre{margin:0;overflow-x:auto;padding:38px 18px 20px;font:15px/1.75 "Courier Prime",monospace;color:#1b2a55}
+.foot2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:16px}
+.sign{font:italic 600 22px "Playfair Display",serif;color:#1b2a55;border-bottom:1px solid #22201c;padding:0 18px 2px 4px}
+.sign small{display:block;font:500 11px Oswald,sans-serif;font-style:normal;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.btn{background:transparent;border:1px solid var(--ink);border-radius:0;padding:10px 18px;min-height:44px;cursor:pointer;font:500 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--wht)}
+.stamp{position:absolute;right:clamp(190px,24vw,240px);bottom:clamp(18px,3vw,30px);transform:rotate(-12deg);border:3px solid rgba(178,32,40,.78);color:rgba(178,32,40,.78);border-radius:6px;padding:6px 12px;font:600 clamp(15px,2vw,20px)/1.1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;pointer-events:none;mix-blend-mode:multiply}
+.stamp small{display:block;font-size:11px;letter-spacing:.1em}
+footer{background:var(--red);color:#f1dcd7;font-size:14px}
+@media(max-width:600px){.lh{grid-template-columns:minmax(0,1fr)}.seal{display:none}.stamp{right:10px;bottom:auto;top:12px;font-size:13px;padding:4px 8px}.sheet{transform:none}}
+</style>
+<section class="sql band" aria-labelledby="sqlt">
+  <div class="sheet">
+    <div class="lh"><div class="seal">SM</div><div><h2 id="sqlt">Ottelupöytäkirja</h2><small>Liiga · Runkosarja 2026–27 · Tietokantakysely</small></div></div>
+    <div class="form">
+      <div class="f"><span class="l">Näkymä</span><b id="fV">–</b></div>
+      <div class="f"><span class="l">Taulut</span><b id="fT">–</b></div>
+      <div class="f"><span class="l">Rivejä</span><b id="rows">–</b></div>
+      <div class="f"><span class="l">Tietokanta</span><b>liiga.db</b></div>
+    </div>
+    <div class="box"><span class="l">SQL-kysely</span><pre id="code"></pre></div>
+    <div class="foot2">
+      <div class="sign">M. Palviainen<small>Kyselyn laatija</small></div>
+      <button class="btn" id="copy" type="button">Kopioi kysely</button>
+    </div>
+    <div class="stamp" aria-hidden="true">Tarkastettu<small>SQLite 3</small></div>
+  </div>
+</section>
+<footer class="band grain"><div class="wrap">Aineisto: liiga.fi, runkosarja 2026–27, ottelut 1.–30.9.2026. Laukaukset, ylivoimat ja pelaajatilastot liiga.fi:n ottelutilastoista. Mila Palviainen, Tietokannat 4A00HH76-3002, TAMK. Sivu on vibe-koodattu Clauden avulla oman suunnitelmani pohjalta. Ulkoasu ja kuvitus: Mila Palviainen. Harjoitustyön ulkopuolinen lisäosa.</div></footer>
+
+<script type="text/plain" id="ddl">-- Liiga 2026-27, runkosarjan syyskuun ottelut
+-- Taulujen luontilauseet
+
+
+
+create table joukkue (
+    joukkue_id integer primary key not null,
+    nimi text not null,
+    kotipaikka text not null
+);
+
+create table tulos (
+    tulos_id integer primary key not null,
+    koti_maalit integer not null,
+    vieras_maalit integer not null,
+    ratkaisutapa text not null
+        check (ratkaisutapa in ('varsinainen peliaika', 'jatkoaika', 'voittolaukauskilpailu'))
+);
+
+create table ottelu (
+    ottelu_id integer primary key not null,
+    ottelupaiva date not null,
+    kotijoukkue_id integer not null,
+    vierasjoukkue_id integer not null,
+    tulos_id integer not null unique,
+    yleisomaara integer,
+    foreign key (kotijoukkue_id) references joukkue (joukkue_id),
+    foreign key (vierasjoukkue_id) references joukkue (joukkue_id),
+    foreign key (tulos_id) references tulos (tulos_id)
+);
+
+-- Liiga 2026-27, runkosarjan syyskuun ottelut
+-- Tietojen lisäyslauseet. Lähde: liiga.fi, otteluohjelma, runkosarja 2026-27
+
+
+
+insert into joukkue (joukkue_id, nimi, kotipaikka) values
+(1, 'HIFK', 'Helsinki'),
+(2, 'HPK', 'Hämeenlinna'),
+(3, 'Ilves', 'Tampere'),
+(4, 'JYP', 'Jyväskylä'),
+(5, 'Jokerit', 'Helsinki'),
+(6, 'Jukurit', 'Mikkeli'),
+(7, 'K-Espoo', 'Espoo'),
+(8, 'KalPa', 'Kuopio'),
+(9, 'KooKoo', 'Kouvola'),
+(10, 'Kärpät', 'Oulu'),
+(11, 'Lukko', 'Rauma'),
+(12, 'Pelicans', 'Lahti'),
+(13, 'SaiPa', 'Lappeenranta'),
+(14, 'Sport', 'Vaasa'),
+(15, 'TPS', 'Turku'),
+(16, 'Tappara', 'Tampere'),
+(17, 'Ässät', 'Pori');
+
+insert into tulos (tulos_id, koti_maalit, vieras_maalit, ratkaisutapa) values
+(1, 1, 4, 'varsinainen peliaika'),
+(2, 5, 1, 'varsinainen peliaika'),
+(3, 3, 1, 'varsinainen peliaika'),
+(4, 0, 2, 'varsinainen peliaika'),
+(5, 4, 2, 'varsinainen peliaika'),
+(6, 4, 2, 'varsinainen peliaika'),
+(7, 5, 4, 'voittolaukauskilpailu'),
+(8, 4, 0, 'varsinainen peliaika'),
+(9, 6, 3, 'varsinainen peliaika'),
+(10, 5, 1, 'varsinainen peliaika'),
+(11, 5, 3, 'varsinainen peliaika'),
+(12, 4, 0, 'varsinainen peliaika'),
+(13, 1, 2, 'varsinainen peliaika'),
+(14, 3, 4, 'varsinainen peliaika'),
+(15, 7, 2, 'varsinainen peliaika'),
+(16, 5, 1, 'varsinainen peliaika'),
+(17, 0, 4, 'varsinainen peliaika'),
+(18, 2, 0, 'varsinainen peliaika'),
+(19, 3, 1, 'varsinainen peliaika'),
+(20, 6, 2, 'varsinainen peliaika'),
+(21, 0, 5, 'varsinainen peliaika'),
+(22, 2, 1, 'varsinainen peliaika'),
+(23, 3, 2, 'varsinainen peliaika'),
+(24, 7, 0, 'varsinainen peliaika'),
+(25, 2, 3, 'varsinainen peliaika'),
+(26, 2, 1, 'jatkoaika'),
+(27, 1, 4, 'varsinainen peliaika'),
+(28, 5, 1, 'varsinainen peliaika'),
+(29, 3, 5, 'varsinainen peliaika'),
+(30, 3, 4, 'jatkoaika'),
+(31, 4, 7, 'varsinainen peliaika'),
+(32, 1, 2, 'varsinainen peliaika'),
+(33, 4, 0, 'varsinainen peliaika'),
+(34, 2, 4, 'varsinainen peliaika'),
+(35, 3, 1, 'varsinainen peliaika'),
+(36, 1, 2, 'varsinainen peliaika'),
+(37, 0, 4, 'varsinainen peliaika'),
+(38, 2, 3, 'jatkoaika'),
+(39, 3, 1, 'varsinainen peliaika'),
+(40, 3, 2, 'varsinainen peliaika'),
+(41, 1, 3, 'varsinainen peliaika'),
+(42, 2, 1, 'jatkoaika'),
+(43, 2, 1, 'varsinainen peliaika'),
+(44, 0, 6, 'varsinainen peliaika'),
+(45, 1, 3, 'varsinainen peliaika'),
+(46, 4, 0, 'varsinainen peliaika'),
+(47, 3, 0, 'varsinainen peliaika'),
+(48, 4, 5, 'varsinainen peliaika'),
+(49, 1, 2, 'voittolaukauskilpailu'),
+(50, 0, 1, 'jatkoaika'),
+(51, 3, 1, 'varsinainen peliaika'),
+(52, 3, 2, 'varsinainen peliaika'),
+(53, 6, 0, 'varsinainen peliaika'),
+(54, 2, 1, 'jatkoaika'),
+(55, 3, 4, 'varsinainen peliaika'),
+(56, 0, 5, 'varsinainen peliaika'),
+(57, 1, 2, 'varsinainen peliaika'),
+(58, 5, 4, 'jatkoaika'),
+(59, 1, 2, 'varsinainen peliaika'),
+(60, 4, 1, 'varsinainen peliaika'),
+(61, 3, 5, 'varsinainen peliaika'),
+(62, 2, 1, 'varsinainen peliaika'),
+(63, 1, 2, 'varsinainen peliaika'),
+(64, 2, 4, 'varsinainen peliaika'),
+(65, 3, 2, 'varsinainen peliaika'),
+(66, 3, 2, 'varsinainen peliaika'),
+(67, 3, 0, 'varsinainen peliaika'),
+(68, 4, 2, 'varsinainen peliaika'),
+(69, 4, 1, 'varsinainen peliaika'),
+(70, 3, 0, 'varsinainen peliaika');
+
+insert into ottelu (ottelu_id, ottelupaiva, kotijoukkue_id, vierasjoukkue_id, tulos_id, yleisomaara) values
+(1, '2026-09-01', 6, 2, 1, 2307),
+(2, '2026-09-01', 7, 8, 2, 5609),
+(3, '2026-09-01', 10, 17, 3, 4174),
+(4, '2026-09-01', 11, 3, 4, 3719),
+(5, '2026-09-01', 13, 16, 5, 3342),
+(6, '2026-09-01', 15, 9, 6, 5360),
+(7, '2026-09-01', 14, 5, 7, 5200),
+(8, '2026-09-04', 8, 6, 8, 4013),
+(9, '2026-09-04', 12, 14, 9, 3307),
+(10, '2026-09-04', 17, 3, 10, 5345),
+(11, '2026-09-04', 1, 2, 11, 7242),
+(12, '2026-09-05', 6, 14, 12, 2164),
+(13, '2026-09-05', 7, 12, 13, 4208),
+(14, '2026-09-05', 10, 4, 14, 4462),
+(15, '2026-09-05', 11, 5, 15, 4124),
+(16, '2026-09-05', 15, 1, 16, 6708),
+(17, '2026-09-08', 2, 3, 17, 3532),
+(18, '2026-09-09', 12, 8, 18, 2430),
+(19, '2026-09-09', 6, 1, 19, 2135),
+(20, '2026-09-09', 7, 9, 20, 3847),
+(21, '2026-09-09', 11, 4, 21, 3134),
+(22, '2026-09-09', 14, 15, 22, 3272),
+(23, '2026-09-09', 17, 5, 23, 4848),
+(24, '2026-09-15', 8, 2, 24, 3679),
+(25, '2026-09-15', 12, 16, 25, 2966),
+(26, '2026-09-15', 13, 7, 26, 2911),
+(27, '2026-09-15', 15, 6, 27, 4487),
+(28, '2026-09-15', 17, 14, 28, 3288),
+(29, '2026-09-16', 9, 4, 29, 2651),
+(30, '2026-09-16', 10, 3, 30, 3632),
+(31, '2026-09-16', 1, 6, 31, 7474),
+(32, '2026-09-17', 11, 14, 32, 3117),
+(33, '2026-09-17', 15, 16, 33, 5411),
+(34, '2026-09-17', 5, 4, 34, 9265),
+(35, '2026-09-18', 6, 12, 35, 3892),
+(36, '2026-09-18', 8, 3, 36, 4057),
+(37, '2026-09-18', 9, 13, 37, 4144),
+(38, '2026-09-19', 1, 11, 38, 7141),
+(39, '2026-09-19', 2, 15, 39, 3310),
+(40, '2026-09-19', 10, 14, 40, 4224),
+(41, '2026-09-19', 12, 4, 41, 3098),
+(42, '2026-09-19', 13, 9, 42, 3844),
+(43, '2026-09-19', 17, 7, 43, 5096),
+(44, '2026-09-19', 5, 16, 44, 9138),
+(45, '2026-09-22', 2, 11, 45, 2448),
+(46, '2026-09-22', 16, 10, 46, 7389),
+(47, '2026-09-22', 5, 12, 47, 6193),
+(48, '2026-09-23', 9, 8, 48, 2771),
+(49, '2026-09-23', 13, 17, 49, 2848),
+(50, '2026-09-23', 14, 7, 50, 4148),
+(51, '2026-09-23', 1, 10, 51, 6791),
+(52, '2026-09-24', 11, 16, 52, 2931),
+(53, '2026-09-25', 3, 9, 53, 5853),
+(54, '2026-09-25', 6, 7, 54, 2341),
+(55, '2026-09-25', 1, 4, 55, 7762),
+(56, '2026-09-25', 17, 13, 56, 4009),
+(57, '2026-09-25', 5, 15, 57, 6884),
+(58, '2026-09-26', 2, 17, 58, 3137),
+(59, '2026-09-26', 8, 11, 59, 3687),
+(60, '2026-09-26', 7, 5, 60, 6982),
+(61, '2026-09-26', 9, 6, 61, 4252),
+(62, '2026-09-26', 12, 1, 62, 3611),
+(63, '2026-09-26', 14, 10, 63, 3783),
+(64, '2026-09-26', 16, 13, 64, 5875),
+(65, '2026-09-27', 3, 15, 65, 8421),
+(66, '2026-09-29', 3, 6, 66, 5527),
+(67, '2026-09-29', 5, 2, 67, 6457),
+(68, '2026-09-30', 7, 15, 68, 4889),
+(69, '2026-09-30', 10, 13, 69, 3966),
+(70, '2026-09-30', 16, 9, 70, 5778);
+
+-- Liigan syyskuu: lisätaulut (ekstra, ei kuulu harjoitustyön vaatimuksiin)
+-- Lähde: liiga.fi:n ottelukohtaiset tilastot, haettu 7.12.2026
+
+
+create table ottelu_tilasto (
+  ottelu_id      integer not null references ottelu(ottelu_id),
+  joukkue_id     integer not null references joukkue(joukkue_id),
+  laukaukset     integer not null,  -- laukaukset maalia kohti
+  yritykset      integer not null,  -- kaikki laukausyritykset (myös ohi ja blokatut)
+  yv_tilanteet   integer not null,
+  yv_maalit      integer not null,
+  jaahymin       integer not null,
+  primary key (ottelu_id, joukkue_id)
+);
+
+create table pelaaja (
+  pelaaja_id  integer primary key,
+  nimi        text not null,
+  numero      integer,
+  pelipaikka  text not null check (pelipaikka in ('H','P','MV')),
+  joukkue_id  integer not null references joukkue(joukkue_id)
+);
+
+create table pelaaja_tilasto (
+  pelaaja_id  integer primary key references pelaaja(pelaaja_id),
+  ottelut     integer not null,
+  maalit      integer not null,
+  syotot      integer not null,
+  laukaukset  integer not null,  -- laukausyritykset (myös ohi ja blokatut)
+  jaahymin    integer not null,
+  plusmiinus  integer not null,
+  peliaika_s  integer not null
+);
+
+create table maalivahti_tilasto (
+  pelaaja_id  integer primary key references pelaaja(pelaaja_id),
+  ottelut     integer not null,
+  torjunnat   integer not null,
+  paastetyt   integer not null,
+  peliaika_s  integer not null
+);
+
+-- Liigan syyskuu: lisätietojen lisäyslauseet
+
+begin;
+
+insert into ottelu_tilasto (ottelu_id, joukkue_id, laukaukset, yritykset, yv_tilanteet, yv_maalit, jaahymin) values
+  (1, 2, 28, 48, 1, 1, 4),
+  (1, 6, 22, 39, 2, 0, 2),
+  (2, 7, 27, 45, 2, 1, 12),
+  (2, 8, 13, 35, 4, 0, 8),
+  (3, 10, 26, 58, 7, 1, 10),
+  (3, 17, 22, 50, 4, 0, 16),
+  (4, 3, 28, 49, 2, 1, 4),
+  (4, 11, 27, 56, 2, 0, 4),
+  (5, 13, 23, 50, 5, 2, 8),
+  (5, 16, 27, 46, 4, 1, 10),
+  (6, 9, 20, 36, 2, 0, 8),
+  (6, 15, 29, 50, 4, 2, 4),
+  (7, 5, 27, 43, 4, 1, 6),
+  (7, 14, 31, 54, 2, 0, 10),
+  (8, 6, 17, 45, 5, 0, 6),
+  (8, 8, 16, 29, 3, 2, 10),
+  (9, 12, 31, 46, 3, 0, 6),
+  (9, 14, 24, 49, 2, 1, 8),
+  (10, 3, 23, 49, 4, 0, 10),
+  (10, 17, 16, 42, 5, 1, 8),
+  (11, 1, 31, 53, 4, 2, 8),
+  (11, 2, 31, 57, 3, 0, 10),
+  (12, 6, 22, 44, 4, 1, 8),
+  (12, 14, 25, 59, 3, 0, 10),
+  (13, 7, 30, 55, 4, 0, 10),
+  (13, 12, 34, 54, 5, 1, 10),
+  (14, 4, 17, 47, 4, 1, 4),
+  (14, 10, 27, 49, 2, 0, 8),
+  (15, 5, 19, 45, 5, 1, 10),
+  (15, 11, 29, 49, 4, 1, 12),
+  (16, 1, 17, 35, 2, 0, 37),
+  (16, 15, 28, 50, 4, 3, 33),
+  (17, 2, 24, 40, 4, 0, 6),
+  (17, 3, 27, 50, 3, 1, 8),
+  (18, 8, 13, 30, 3, 0, 10),
+  (18, 12, 24, 41, 5, 1, 6),
+  (19, 1, 22, 44, 3, 0, 4),
+  (19, 6, 14, 33, 2, 0, 29),
+  (20, 7, 30, 53, 6, 2, 10),
+  (20, 9, 26, 57, 4, 0, 14),
+  (21, 4, 24, 40, 3, 2, 16),
+  (21, 11, 21, 45, 4, 0, 35),
+  (22, 14, 24, 42, 5, 1, 33),
+  (22, 15, 29, 56, 3, 1, 58),
+  (23, 5, 12, 34, 3, 1, 8),
+  (23, 17, 23, 49, 4, 2, 6),
+  (24, 2, 21, 36, 3, 0, 8),
+  (24, 8, 29, 47, 3, 1, 10),
+  (25, 12, 24, 43, 4, 0, 29),
+  (25, 16, 19, 36, 3, 2, 8),
+  (26, 7, 23, 43, 3, 0, 6),
+  (26, 13, 29, 54, 3, 1, 6),
+  (27, 6, 12, 23, 3, 2, 6),
+  (27, 15, 21, 57, 3, 0, 6),
+  (28, 14, 17, 39, 3, 0, 4),
+  (28, 17, 26, 48, 2, 1, 6),
+  (29, 4, 32, 55, 5, 1, 4),
+  (29, 9, 19, 37, 2, 0, 10),
+  (30, 3, 24, 52, 4, 0, 8),
+  (30, 10, 34, 58, 4, 0, 8),
+  (31, 1, 23, 41, 2, 0, 4),
+  (31, 6, 22, 42, 2, 1, 4),
+  (32, 11, 28, 57, 4, 0, 6),
+  (32, 14, 20, 52, 2, 0, 10),
+  (33, 15, 27, 47, 5, 1, 6),
+  (33, 16, 20, 42, 3, 0, 12),
+  (34, 4, 17, 44, 3, 1, 16),
+  (34, 5, 32, 48, 6, 0, 10),
+  (35, 6, 11, 17, 2, 0, 25),
+  (35, 12, 24, 49, 1, 0, 4),
+  (36, 3, 20, 42, 3, 0, 33),
+  (36, 8, 26, 44, 5, 0, 6),
+  (37, 9, 16, 42, 4, 0, 29),
+  (37, 13, 32, 46, 2, 0, 33),
+  (38, 1, 6, 19, 4, 2, 10),
+  (38, 11, 31, 55, 5, 1, 8),
+  (39, 2, 12, 21, 4, 0, 33),
+  (39, 15, 28, 57, 4, 0, 10),
+  (40, 10, 30, 56, 5, 0, 6),
+  (40, 14, 20, 40, 3, 1, 10),
+  (41, 4, 16, 33, 2, 0, 2),
+  (41, 12, 23, 45, 1, 0, 4),
+  (42, 9, 34, 57, 2, 0, 10),
+  (42, 13, 43, 73, 4, 0, 8),
+  (43, 7, 27, 54, 1, 0, 10),
+  (43, 17, 22, 37, 5, 1, 2),
+  (44, 5, 22, 40, 5, 0, 6),
+  (44, 16, 18, 37, 3, 0, 10),
+  (45, 2, 22, 31, 2, 1, 4),
+  (45, 11, 28, 47, 2, 1, 4),
+  (46, 10, 22, 38, 1, 0, 4),
+  (46, 16, 20, 39, 2, 1, 2),
+  (47, 5, 12, 28, 5, 3, 39),
+  (47, 12, 20, 43, 5, 0, 39),
+  (48, 8, 28, 37, 5, 2, 4),
+  (48, 9, 31, 67, 2, 0, 10),
+  (49, 13, 24, 44, 3, 1, 4),
+  (49, 17, 19, 38, 2, 0, 6),
+  (50, 7, 26, 60, 3, 0, 2),
+  (50, 14, 15, 34, 1, 0, 6),
+  (51, 1, 17, 39, 2, 1, 8),
+  (51, 10, 25, 48, 3, 1, 6),
+  (52, 11, 28, 43, 1, 0, 4),
+  (52, 16, 19, 35, 2, 0, 2),
+  (53, 3, 32, 48, 2, 1, 4),
+  (53, 9, 24, 53, 2, 0, 4),
+  (54, 6, 14, 35, 3, 1, 8),
+  (54, 7, 31, 75, 4, 0, 6),
+  (55, 1, 23, 45, 1, 1, 20),
+  (55, 4, 31, 59, 5, 1, 2),
+  (56, 13, 19, 44, 4, 2, 12),
+  (56, 17, 22, 45, 6, 0, 8),
+  (57, 5, 17, 37, 4, 0, 8),
+  (57, 15, 18, 46, 4, 1, 8),
+  (58, 2, 33, 48, 3, 1, 6),
+  (58, 17, 31, 55, 1, 1, 8),
+  (59, 8, 15, 30, 1, 0, 4),
+  (59, 11, 21, 41, 2, 0, 2),
+  (60, 5, 20, 45, 2, 0, 8),
+  (60, 7, 29, 47, 4, 2, 4),
+  (61, 6, 26, 38, 3, 1, 4),
+  (61, 9, 38, 72, 2, 1, 6),
+  (62, 1, 18, 32, 2, 0, 6),
+  (62, 12, 29, 45, 3, 0, 4),
+  (63, 10, 21, 43, 1, 1, 4),
+  (63, 14, 30, 50, 2, 1, 2),
+  (64, 13, 23, 46, 1, 1, 14),
+  (64, 16, 38, 66, 7, 0, 2),
+  (65, 3, 19, 47, 3, 0, 10),
+  (65, 15, 24, 51, 3, 1, 10),
+  (66, 3, 20, 40, 1, 1, 0),
+  (66, 6, 25, 40, 0, 0, 2),
+  (67, 2, 20, 28, 1, 0, 29),
+  (67, 5, 32, 55, 3, 1, 2),
+  (68, 7, 34, 57, 3, 1, 8),
+  (68, 15, 37, 70, 3, 0, 8),
+  (69, 10, 23, 45, 5, 1, 4),
+  (69, 13, 22, 52, 1, 0, 12),
+  (70, 9, 22, 40, 1, 0, 8),
+  (70, 16, 22, 52, 4, 2, 2);
+
+insert into pelaaja (pelaaja_id, nimi, numero, pelipaikka, joukkue_id) values
+  (21403877, 'Aleksi Elorinne', 53, 'P', 5),
+  (21468906, 'Henrik Haapala', 25, 'H', 16),
+  (21499603, 'Anrei Hakulinen', 94, 'H', 2),
+  (21722684, 'Markus Hännikäinen', 33, 'H', 5),
+  (21848539, 'Jan-Mikael Järvinen', 44, 'H', 3),
+  (21870028, 'Harri Kainulainen', 64, 'H', 2),
+  (22051859, 'Miika Koivisto', 55, 'P', 14),
+  (22290364, 'Jani Lajunen', 24, 'H', 7),
+  (22333124, 'Jori Lehterä', 21, 'H', 1),
+  (22396653, 'Heikki Liedes', 18, 'H', 11),
+  (22474067, 'Joonas Lyytinen', 57, 'P', 8),
+  (22510552, 'Oskari Manninen', 41, 'P', 5),
+  (22549125, 'Ilari Melart', 11, 'P', 1),
+  (22598901, 'Aleksi Mustonen', 92, 'H', 5),
+  (22709389, 'Petteri Nikkilä', 79, 'P', 17),
+  (22768061, 'Kristian Näkyvä', 51, 'P', 7),
+  (22790602, 'Iiro Pakarinen', 81, 'H', 1),
+  (22870292, 'Harri Pesonen', 82, 'H', 4),
+  (22895620, 'Jesper Piitulainen', 54, 'H', 8),
+  (22937737, 'Juuso Pulli', 7, 'P', 17),
+  (22953708, 'Juuso Puustinen', 71, 'H', 4),
+  (23065792, 'Jaakko Rissanen', 28, 'H', 8),
+  (23165391, 'Jere Sallinen', 76, 'H', 7),
+  (23165838, 'Tomi Sallinen', 40, 'H', 16),
+  (23167645, 'Saku Salmela', 90, 'P', 1),
+  (23168071, 'Tuomas Salmela', 61, 'P', 10),
+  (23441604, 'Peter Tiivola', 74, 'H', 17),
+  (23517198, 'Joni Tuulola', 63, 'P', 16),
+  (23595916, 'Sami Vatanen', 44, 'P', 4),
+  (23837234, 'Niklas Friman', 5, 'P', 15),
+  (23837263, 'Hannu Kuru', 47, 'H', 15),
+  (23889127, 'Eetu Koivistoinen', 31, 'H', 10),
+  (23966862, 'Petteri Lindbohm', 44, 'P', 15),
+  (24064653, 'Otto Mäkinen', 17, 'H', 4),
+  (24223973, 'Tony Sund', 6, 'P', 3),
+  (24226640, 'Juuso Könönen', 41, 'H', 8),
+  (24319557, 'Saku Forsblom', 47, 'P', 5),
+  (24324348, 'Ari Gröndahl', 17, 'P', 9),
+  (24338350, 'Teemu Hartikainen', 70, 'H', 8),
+  (24406130, 'Julius Hermonen', 59, 'H', 10),
+  (24466028, 'Henri Ikonen', 48, 'H', 11),
+  (24501132, 'Jyrki Jokipakka', 23, 'P', 16),
+  (24509817, 'Casimir Jürgens', 61, 'P', 17),
+  (24641005, 'Antti Kalapudas', 21, 'H', 5),
+  (24650025, 'Iikka Kangasniemi', 4, 'H', 7),
+  (24725109, 'Lasse Lappalainen', 55, 'P', 8),
+  (24727725, 'Ville Lajunen', 47, 'P', 7),
+  (24779032, 'Jaakko Lantta', 19, 'H', 3),
+  (24783853, 'Alex Lintuniemi', 40, 'P', 6),
+  (24913937, 'Markus Nutivaara', 65, 'P', 12),
+  (24962616, 'Kasperi Ojantakanen', 72, 'H', 17),
+  (25042564, 'Arttu Pelli', 3, 'P', 9),
+  (25113804, 'Otto Rauhala', 42, 'H', 16),
+  (25126574, 'Mikael Ruohomaa', 93, 'H', 11),
+  (25334515, 'Valtteri Viljanen', 8, 'P', 14),
+  (25489224, 'Eetu Tuulola', 82, 'H', 5),
+  (25506929, 'Teemu Turunen', 77, 'H', 5),
+  (25541395, 'Veli-Matti Savinainen', 19, 'H', 15),
+  (25556746, 'Miikka Salomäki', 15, 'H', 13),
+  (25567120, 'Otto Somppi', 85, 'H', 8),
+  (25657580, 'Rasmus Rissanen', 2, 'P', 10),
+  (26590031, 'Ville Meskanen', 82, 'H', 9),
+  (27023853, 'Aleksi Saarela', 87, 'H', 11),
+  (27355408, 'Miska Siikonen', 71, 'H', 9),
+  (27471447, 'Aleksi Klemetti', 20, 'H', 8),
+  (27752328, 'Otto Paajanen', 13, 'H', 15),
+  (27841653, 'Miro Keskitalo', 3, 'P', 7),
+  (27854909, 'Aaro Vidgren', 92, 'H', 4),
+  (27900714, 'Petrus Palmu', 52, 'H', 13),
+  (28262723, 'Patrik Virta', 11, 'H', 5),
+  (28436261, 'Ottoville Leppänen', 19, 'H', 1),
+  (28471734, 'Samuli Niinisaari', 7, 'P', 13),
+  (28506900, 'Tommi Tikka', 19, 'H', 10),
+  (28696276, 'Jesper Mattila', 26, 'P', 16),
+  (28897266, 'Juuso Arola', 3, 'P', 4),
+  (28905831, 'Jarkko Parikka', 57, 'P', 3),
+  (28948856, 'Anton Stråka', 12, 'H', 14),
+  (28967947, 'Samuli Ratinen', 27, 'H', 10),
+  (29028513, 'Joona Ikonen', 25, 'H', 15),
+  (29658365, 'Sakke Hämäläinen', 12, 'H', 12),
+  (29658831, 'Julius Korjus', 27, 'H', 4),
+  (29670505, 'Jere Henriksson', 74, 'H', 5),
+  (29695519, 'Teemu Engberg', 22, 'H', 3),
+  (29780877, 'Niclas Almari', 38, 'P', 16),
+  (29782985, 'Niklas Peltomäki', 21, 'P', 7),
+  (29783858, 'Kasper Björkqvist', 36, 'H', 17),
+  (29864256, 'Eemil Erholtz', 73, 'H', 10),
+  (29870486, 'Topias Haapanen', 47, 'H', 11),
+  (29914070, 'Eetu Peltola', 31, 'P', 4),
+  (29934157, 'Aleksi Anttalainen', 3, 'P', 17),
+  (29936715, 'Kasper Kotkansalo', 55, 'P', 7),
+  (29937251, 'Patrik Siikanen', 75, 'H', 13),
+  (29942233, 'Lassi Vanhatalo', 93, 'H', 1),
+  (29942725, 'Saku Salminen', 50, 'P', 13),
+  (29948651, 'Nuutti Viitasalo', 34, 'P', 11),
+  (29969041, 'Aapeli Räsänen', 22, 'H', 16),
+  (30010552, 'Leevi Tukiainen', 77, 'H', 4),
+  (30356928, 'Santeri Virtanen', 75, 'H', 11),
+  (30417647, 'Olli Korhonen', 15, 'H', 2),
+  (30434484, 'Mikko Perttu', 34, 'H', 13),
+  (30636693, 'Aleks Haatanen', 67, 'H', 3),
+  (30639603, 'Aarne Talvitie', 17, 'H', 7),
+  (30644067, 'Otto Latvala', 43, 'P', 3),
+  (30687613, 'Antti Saarela', 25, 'H', 11),
+  (30707373, 'Miro Väänänen', 29, 'H', 12),
+  (30712591, 'Henri Nikkanen', 28, 'H', 5),
+  (30728763, 'Valtteri Ojantakanen', 39, 'H', 4),
+  (30730803, 'Kalle Loponen', 43, 'P', 10),
+  (30731093, 'Janne Hämäläinen', 28, 'H', 7),
+  (30738423, 'Toni Utunen', 3, 'P', 3),
+  (30739008, 'Einari Luhanka', 83, 'P', 12),
+  (30793837, 'Elias Vilén', 91, 'H', 8),
+  (30832947, 'Veeti Miettinen', 24, 'H', 9),
+  (30851669, 'Heikki Huttunen', 25, 'H', 2),
+  (30951530, 'Joona Riekkinen', 6, 'P', 9),
+  (30984675, 'Aleksi Matinmikko', 21, 'P', 10),
+  (31046431, 'Kim Nousiainen', 39, 'P', 9),
+  (31110600, 'Benjamin Korhonen', 71, 'H', 3),
+  (31275998, 'Alexander Forslund', 22, 'H', 5),
+  (31296980, 'Jere Väisänen', 16, 'H', 7),
+  (31411901, 'Lari Heikkinen', 63, 'H', 14),
+  (31508351, 'Elias Ruusu', 36, 'P', 6),
+  (31519609, 'Kasper Puutio', 67, 'P', 1),
+  (31531807, 'Ville Puhakka', 77, 'P', 9),
+  (31539993, 'Kalle Ervasti', 7, 'P', 14),
+  (31569277, 'Joel Määttä', 21, 'H', 15),
+  (31574013, 'Kasper Simontaival', 11, 'H', 16),
+  (31578145, 'Juuso Mäenpää', 9, 'H', 8),
+  (31585390, 'Miska Kukkonen', 43, 'P', 2),
+  (31632421, 'Arttu Paaso', 25, 'P', 10),
+  (31773199, 'Akseli Mäkinen', 27, 'H', 9),
+  (31803661, 'Eetu Päkkilä', 82, 'H', 10),
+  (31809869, 'Juuso Heikkilä', 18, 'H', 13),
+  (31835642, 'Aarne Intonen', 28, 'H', 13),
+  (31848134, 'Juuso Ketola', 89, 'P', 8),
+  (31886905, 'Sisu Yliniemi', 86, 'H', 15),
+  (31896306, 'Viljami Nieminen', 71, 'H', 14),
+  (31905381, 'Miro Nalli', 19, 'H', 5),
+  (31927592, 'Samuel Valkeejärvi', 20, 'H', 9),
+  (32033595, 'Peetro Seppälä', 27, 'P', 11),
+  (32167539, 'Petteri Riihinen', 55, 'P', 17),
+  (32194874, 'Jami Krannila', 24, 'H', 11),
+  (32219869, 'Ruben Rafkin', 6, 'P', 15),
+  (32269686, 'Roni Hirvonen', 33, 'H', 10),
+  (32294910, 'Niklas Ylitalo', 10, 'H', 15),
+  (32300435, 'Jasper Valtanen', 77, 'P', 14),
+  (32378409, 'Ossi-Petteri Jaakola', 15, 'H', 9),
+  (32419009, 'Väinö Liikonen', 4, 'P', 4),
+  (32470776, 'Rasmus Lahnaviik', 20, 'H', 5),
+  (32551174, 'Jesper Ahlroth', 27, 'P', 1),
+  (32555154, 'Eero Klintrup', 81, 'H', 13),
+  (32558931, 'Tuukka Tieksola', 8, 'H', 10),
+  (32576829, 'Lenni Hämäläinen', 90, 'H', 11),
+  (32578063, 'Joona Kumpula', 96, 'H', 12),
+  (32619919, 'Kasper Soini', 9, 'P', 10),
+  (32675788, 'Daniel Mäkiaho', 71, 'H', 1),
+  (32681170, 'Hannes Häkkilä', 71, 'P', 12),
+  (32701115, 'Niko Huuhtanen', 88, 'H', 1),
+  (32713394, 'Oskari Luoto', 22, 'H', 9),
+  (32766066, 'Jesse Liuksiala', 14, 'H', 5),
+  (32814523, 'Iivari Räsänen', 5, 'P', 16),
+  (32869811, 'Roni Karvinen', 10, 'H', 12),
+  (32873373, 'Andreas Okany', 16, 'H', 10),
+  (32915134, 'Aleksi Antti-Roiko', 18, 'H', 10),
+  (32919839, 'Axel Skinnari', 44, 'H', 17),
+  (32924510, 'Petteri Nurmi', 80, 'P', 17),
+  (32935871, 'Miro Tauslahti', 62, 'H', 13),
+  (33150613, 'Joni Jurmo', 7, 'P', 7),
+  (33209030, 'Jere Lassila', 28, 'H', 4),
+  (33254027, 'Vili Alitalo', 8, 'H', 2),
+  (33296797, 'Riku Tuomola', 52, 'P', 5),
+  (33296946, 'Sami Päivärinta', 12, 'H', 2),
+  (33373610, 'Robert Rooba', 88, 'H', 9),
+  (33388168, 'Kristjan Kombe', 86, 'H', 8),
+  (33401427, 'Viljam Sandvik', 18, 'H', 6),
+  (33410418, 'Arttu Alasiurua', 92, 'H', 17),
+  (33410832, 'Topias Liljamo', 16, 'H', 4),
+  (33424682, 'Rami Määttä', 37, 'P', 17),
+  (33433602, 'Verner Miettinen', 9, 'H', 9),
+  (33472003, 'Manu Mäkelä', 58, 'H', 9),
+  (33490124, 'Benjamin Rautiainen', 78, 'H', 16),
+  (33494007, 'Valtteri Piironen', 55, 'P', 2),
+  (33502478, 'Jeremi Tammela', 89, 'H', 6),
+  (33517816, 'Samu Bau', 12, 'H', 13),
+  (33549965, 'Niko Korkola', 53, 'P', 6),
+  (33562188, 'Patrik Juhola', 19, 'H', 17),
+  (33654423, 'Roope Tossavainen', 72, 'H', 9),
+  (33706012, 'Kristo Pitkänen', 26, 'H', 5),
+  (33835501, 'Verneri Ahonen', 34, 'H', 6),
+  (33848019, 'Onni Lind', 27, 'H', 12),
+  (33863780, 'Elias Koponen', 28, 'H', 6),
+  (33866651, 'Konsta Kapanen', 42, 'H', 8),
+  (34081477, 'Viljami Jokirinne', 4, 'P', 2),
+  (34118968, 'Arttu Kärki', 93, 'P', 6),
+  (34132533, 'Arttu Tuomaala', 78, 'H', 7),
+  (34250949, 'Balázs Sebok', 14, 'H', 17),
+  (34254136, 'Charles Bertrand', 3, 'H', 14),
+  (34323261, 'Emil Kuusla', 25, 'H', 5),
+  (34373431, 'Oskari Remes', 62, 'H', 6),
+  (34394517, 'Roni Jokinen', 18, 'P', 4),
+  (34397653, 'Niilo Romppanen', 21, 'P', 9),
+  (34427772, 'Maxim Korpimäki', 80, 'H', 10),
+  (34470143, 'Aatu Karjalainen', 82, 'H', 1),
+  (34471692, 'Tuukka Korkiakoski', 94, 'H', 8),
+  (34486315, 'Arttu Niskanen', 26, 'P', 3),
+  (34570580, 'Topias Hynninen', 25, 'H', 3),
+  (34589827, 'Aron Kiviharju', 33, 'P', 1),
+  (34601572, 'Jiri Pärssinen', 7, 'P', 9),
+  (40003574, 'Eetu Liukas', 72, 'H', 1),
+  (40005133, 'Sisu-Petteri Lehtonen', 40, 'P', 15),
+  (40005288, 'Karri Aho', 22, 'P', 13),
+  (40005621, 'Santeri Airola', 6, 'P', 13),
+  (40006279, 'Eemeli Saari', 70, 'P', 6),
+  (40007991, 'Otto Hokkanen', 57, 'H', 13),
+  (40009767, 'Valtteri Pulli', 55, 'P', 5),
+  (40010941, 'Aleksi Pakaslahti', 8, 'P', 9),
+  (40015008, 'Vili Munkki', 57, 'H', 15),
+  (40032907, 'Sebastian Soini', 6, 'P', 6),
+  (40036062, 'Iivari Heikkinen', 86, 'H', 3),
+  (40036186, 'Otso Ylitalo', 18, 'H', 17),
+  (40036871, 'Aaro Chrons', 57, 'H', 6),
+  (40037465, 'Akseli Ketonen', 51, 'P', 2),
+  (40039427, 'Oliver Kopiloff', 44, 'H', 2),
+  (40040845, 'Anton Kettunen', 82, 'H', 12),
+  (40040956, 'Niklas Nykyri', 4, 'P', 9),
+  (40046421, 'Lauri Sinivuori', 42, 'H', 1),
+  (40046575, 'Kasper Kulonummi', 72, 'P', 16),
+  (40048503, 'Mitja Jokinen', 4, 'P', 8),
+  (40049925, 'Santeri Huovila', 61, 'H', 4),
+  (40050351, 'Sakari Kostilainen', 63, 'H', 17),
+  (40053029, 'Eerik Kolehmainen', 89, 'H', 12),
+  (40054832, 'Eelis Teutari', 74, 'H', 12),
+  (40055581, 'Benjamin Pietilä', 10, 'H', 14),
+  (40055660, 'Janne Naukkarinen', 70, 'H', 13),
+  (40065098, 'Eetu Levänen', 24, 'H', 14),
+  (40068297, 'Juho Keinänen', 14, 'H', 7),
+  (40068762, 'Bruno Jalasti', 85, 'P', 1),
+  (40069442, 'Jiro Frilander', 96, 'H', 6),
+  (40076231, 'Juuso Nykänen', 41, 'P', 16),
+  (40079819, 'Timi Teuho-Markkola', 38, 'H', 3),
+  (40101174, 'Arttu Tuhkala', 2, 'P', 15),
+  (40101227, 'Juho Piiparinen', 52, 'P', 16),
+  (40102451, 'Elias Puolanne', 25, 'H', 7),
+  (40109642, 'Veikka Mononen', 7, 'P', 8),
+  (40113846, 'Joona Saarelainen', 12, 'H', 8),
+  (40114901, 'Atte Joki', 12, 'H', 1),
+  (40115108, 'Kalle Kangas', 6, 'P', 14),
+  (40115682, 'Arttu Välilä', 43, 'P', 11),
+  (40117195, 'Verneri Arkko', 13, 'P', 1),
+  (40118855, 'Jere Somervuori', 54, 'H', 1),
+  (40121233, 'Onni Käyhkö', 77, 'P', 12),
+  (40122756, 'Eeli Salovaara', 90, 'H', 7),
+  (40129460, 'Eerik Wallenius', 38, 'P', 2),
+  (40130418, 'Roope Vesterinen', 10, 'H', 2),
+  (40132448, 'Jesper Kotajärvi', 26, 'P', 8),
+  (40141123, 'Pyry Vilhunen', 42, 'P', 15),
+  (40149909, 'Kasper Pikkarainen', 84, 'H', 15),
+  (40172010, 'Joonas Oden', 81, 'H', 2),
+  (40174123, 'Lenni Kokkonen', 3, 'P', 10),
+  (40175796, 'Max Laatikainen', 4, 'P', 14),
+  (40180881, 'Onni Amhamdi', 49, 'P', 12),
+  (40188462, 'Ossi Sippola', 37, 'P', 1),
+  (40215681, 'Ville Ruotsalainen', 8, 'P', 8),
+  (40217713, 'Bruno Kallio', 29, 'H', 5),
+  (40226086, 'Aapo Vanninen', 29, 'H', 11),
+  (40233496, 'Ossi-Veikka Vuontisvaara', 21, 'P', 4),
+  (40272721, 'Veeti Väisänen', 22, 'P', 4),
+  (40281297, 'Vertti Svensk', 17, 'P', 13),
+  (40289276, 'Jeremi Virtanen', 24, 'H', 15),
+  (40316240, 'Jirko Tukiainen', 15, 'P', 11),
+  (40317139, 'Jasu Mensonen', 57, 'H', 11),
+  (40320919, 'Vilho Vanhatalo', 94, 'H', 16),
+  (40373820, 'Aatos Koivu', 9, 'H', 15),
+  (40382966, 'Oliver Suvanto', 89, 'H', 16),
+  (40391496, 'Veeti Ruotsalainen', 4, 'P', 10),
+  (40394023, 'Frans Karjalahti', 38, 'H', 1),
+  (40431875, 'Hugo Gallet', 18, 'P', 8),
+  (40432388, 'Anttoni Uronen', 18, 'H', 1),
+  (40432390, 'Eelis Uronen', 2, 'P', 1),
+  (60342512, 'Matthew Caito', 4, 'P', 5),
+  (60342516, 'Vilmos Gallo', 55, 'H', 9),
+  (60348440, 'David Nemecek', 83, 'P', 1),
+  (60351425, 'Simon Åkerström', 62, 'P', 14),
+  (60351426, 'Jakob Stenqvist', 9, 'P', 11),
+  (60352766, 'Bence Horvath', 11, 'H', 6),
+  (60360584, 'Daniil Trakht', 23, 'H', 11),
+  (60361530, 'Matic Török', 46, 'H', 3),
+  (60374697, 'Alexandr Kim', 26, 'H', 17),
+  (60456415, 'Bogdans Hodass', 27, 'P', 6),
+  (60464071, 'Samuel Timonen', 18, 'H', 14),
+  (60540148, 'Leo Lööf', 77, 'P', 3),
+  (60544384, 'Linus Nässen', 25, 'P', 1),
+  (60544745, 'Axel Holmström', 25, 'H', 9),
+  (60544772, 'Lukas Jasek', 9, 'H', 3),
+  (60578087, 'Oliver Larsen', 98, 'P', 5),
+  (60580517, 'Oskars Batna', 95, 'H', 12),
+  (60619008, 'Miks Tumanovs', 12, 'P', 5),
+  (60658794, 'Jens Lööke', 29, 'H', 3),
+  (60659010, 'Arturs Andzans', 5, 'P', 2),
+  (60660278, 'Lars Bryggman', 22, 'H', 15),
+  (60661835, 'Ondrej Kos', 15, 'H', 3),
+  (60662386, 'Philip Granath', 86, 'H', 14),
+  (60671583, 'Anton Karlsson', 3, 'P', 8),
+  (60705422, 'Marcus Davidsson', 70, 'H', 9),
+  (60716456, 'Matyas Kantner', 93, 'H', 10),
+  (60744044, 'Carl-Johan Lerby', 15, 'P', 12),
+  (60744048, 'Theodor Johnsson', 16, 'P', 14),
+  (60744050, 'Kalle Miketinac', 80, 'H', 14),
+  (60744055, 'Johan Sundström', 28, 'H', 14),
+  (60757491, 'Oliver Lauridsen', 7, 'P', 15),
+  (60760697, 'Michal Jordan', 47, 'P', 12),
+  (60760867, 'Aidan Dudas', 37, 'H', 12),
+  (60761513, 'Dylan Fabre', 87, 'H', 16),
+  (60762062, 'Ondrej Trejbal', 55, 'P', 13),
+  (60794693, 'Anton Olsson', 56, 'P', 11),
+  (60799830, 'Lukas Wernblom', 49, 'H', 15),
+  (60807848, 'Johannes Johannesen', 4, 'P', 12),
+  (60809982, 'Vincent Marleau', 43, 'H', 1),
+  (60823918, 'Trent Bourque', 63, 'P', 4),
+  (60860218, 'Thomas Olsen', 10, 'H', 6),
+  (60860278, 'Erik Borg', 11, 'H', 3),
+  (60861292, 'Cameron Hillis', 10, 'H', 17),
+  (60866735, 'Patrick Curry', 71, 'H', 5),
+  (60866738, 'Lukas Kanak', 97, 'P', 8),
+  (60898910, 'Andrej Sustr', 26, 'P', 6),
+  (60899622, 'Lukas Svejkovsky', 72, 'H', 7),
+  (60902372, 'Carl Klingberg', 48, 'H', 17),
+  (60904682, 'Hampus Falk', 55, 'P', 12),
+  (60905049, 'John Nyberg', 28, 'P', 3),
+  (60907490, 'Daniel Torgersson', 40, 'H', 4),
+  (60923647, 'Arvid Aronsson', 5, 'P', 7),
+  (60952399, 'Jiri Tichacek', 26, 'P', 10),
+  (60953549, 'Axel Landen', 38, 'P', 15),
+  (60954318, 'Anze Zezelj', 92, 'H', 13),
+  (60954325, 'Maxime Fortier', 7, 'H', 5),
+  (60954533, 'Cade Borchardt', 22, 'H', 8),
+  (60960420, 'Brian Kramer', 14, 'P', 13),
+  (60960461, 'Alex Beaucage', 16, 'H', 11),
+  (60960731, 'Connor Ford', 16, 'H', 6),
+  (60960736, 'Justin Addamo', 20, 'H', 6),
+  (60960748, 'Johan Olofsson', 8, 'H', 17),
+  (60962764, 'Christoffer Forsberg', 23, 'H', 12),
+  (60962804, 'Alexander True', 7, 'H', 4),
+  (60963285, 'Joachim Blichfeld', 88, 'H', 16),
+  (60963326, 'Ondrej Pavel', 17, 'H', 16),
+  (60972169, 'Luke Henman', 92, 'H', 3),
+  (61017171, 'Joseph Berger', 41, 'P', 9),
+  (61018161, 'Brett Stapley', 7, 'H', 12),
+  (61026835, 'Louis Boudon', 29, 'H', 6),
+  (61029234, 'Alexis Binner', 61, 'P', 15),
+  (61032982, 'Garrett Pyke', 7, 'P', 2),
+  (61067270, 'Connor Corcoran', 8, 'P', 7),
+  (61067273, 'Mathias From', 77, 'H', 7),
+  (61068162, 'Andrej Kukuca', 28, 'H', 2),
+  (61069904, 'Wiktor Nilsson', 62, 'H', 10),
+  (61073286, 'Lukas Pilö', 28, 'P', 1),
+  (61073530, 'Chris Harpur', 96, 'P', 11),
+  (61073531, 'Felix Robert', 91, 'H', 11),
+  (61073532, 'Henrik Törnqvist', 11, 'H', 10),
+  (61073533, 'Linus Sjödin', 25, 'H', 6),
+  (61073535, 'Jesper Olofsson', 92, 'H', 6),
+  (61073544, 'Jacob Hayhurst', 15, 'H', 6),
+  (61073563, 'Einar Emanuelsson', 10, 'H', 13),
+  (61073564, 'Petr Fridrich', 11, 'H', 13),
+  (61073565, 'Andrew Peski', 2, 'P', 13),
+  (61073566, 'Nicholas Zabaneh', 41, 'H', 13),
+  (61073579, 'Gabriel Nitz', 49, 'P', 2),
+  (61073590, 'Ethan De Jong', 11, 'H', 2),
+  (61073592, 'Hugo Gabrielson', 16, 'P', 2),
+  (61073594, 'Connor Maceachern', 29, 'H', 2),
+  (61073595, 'Chad Nychuk', 39, 'P', 2),
+  (61073597, 'Brendan Ranford', 95, 'H', 2),
+  (61073929, 'Eric Bürger', 26, 'P', 14),
+  (61073932, 'George Diaco', 17, 'H', 14),
+  (61073933, 'Kalle Östman', 21, 'H', 14),
+  (61073936, 'Isak Walther', 22, 'H', 14),
+  (61073937, 'Luke Grainger', 9, 'H', 14),
+  (61074020, 'Simon Pinard', 47, 'H', 17),
+  (61074186, 'Malte Setkov', 32, 'P', 4),
+  (61074188, 'Reece Newkirk', 8, 'H', 4),
+  (61074400, 'Max Krogdahl', 43, 'P', 5),
+  (61080607, 'Linus Öberg', 12, 'H', 7),
+  (61081277, 'Lukas Haudum', 97, 'H', 15),
+  (61081527, 'Arvid Costmar', 14, 'H', 4),
+  (61081803, 'Olle Strandell', 33, 'P', 16),
+  (61081805, 'William Wiå', 28, 'H', 16),
+  (61081809, 'Michael Lindqvist', 21, 'H', 16),
+  (61082273, 'Jake Leschyshyn', 77, 'H', 1),
+  (61082783, 'Alexandre Doucet', 34, 'H', 17),
+  (61083288, 'Liam Hawel', 90, 'H', 12),
+  (61083362, 'Gabriel Fortier', 9, 'H', 12),
+  (61083365, 'Oleksii Myklukha', 87, 'H', 12),
+  (61084035, 'Austin Strand', 27, 'P', 3),
+  (61090984, 'Carter King', 15, 'H', 7),
+  (61092600, 'Gabriel Chicoine', 4, 'P', 15),
+  (100046744, 'Santeri Sulku', 10, 'H', 9),
+  (21589720, 'Christian Heljanko', 30, 'MV', 16),
+  (21919594, 'Tomi Karhunen', 32, 'MV', 5),
+  (22558763, 'Juha Metsola', 77, 'MV', 16),
+  (22993098, 'Sami Rajaniemi', 35, 'MV', 7),
+  (23249408, 'Oskari Setänen', 34, 'MV', 4),
+  (23786437, 'Joni Ortio', 31, 'MV', 14),
+  (24158200, 'Jussi Olkinuora', 45, 'MV', 12),
+  (25113956, 'Antti Raanta', 32, 'MV', 11),
+  (27843800, 'Niclas Westerholm', 35, 'MV', 9),
+  (29924154, 'Veini Vehviläinen', 30, 'MV', 5),
+  (29933802, 'Jasper Patrikainen', 30, 'MV', 9),
+  (30117507, 'Eetu Mäkiniemi', 36, 'MV', 15),
+  (31267715, 'Eetu Randelin', 34, 'MV', 9),
+  (31635062, 'Oskari Salminen', 35, 'MV', 4),
+  (31915960, 'Roope Taponen', 33, 'MV', 17),
+  (32581335, 'Rasmus Korhonen', 35, 'MV', 8),
+  (33502782, 'Kari Piiroinen', 30, 'MV', 13),
+  (40050277, 'Daniel Salonen', 30, 'MV', 11),
+  (40056206, 'Masi Härkönen', 53, 'MV', 14),
+  (40103808, 'Noa Vali', 32, 'MV', 15),
+  (40107053, 'Kim Saarinen', 1, 'MV', 2),
+  (40115271, 'Visa Vedenpää', 32, 'MV', 10),
+  (40130882, 'Matthieu Herpin', 1, 'MV', 6),
+  (40176719, 'Petteri Rimpinen', 30, 'MV', 7),
+  (40405138, 'Samuel Heikkinen', 53, 'MV', 9),
+  (60462059, 'Patrik Bartosak', 32, 'MV', 12),
+  (60660609, 'Niklas Rubin', 41, 'MV', 10),
+  (60760868, 'Stefanos Lekkas', 40, 'MV', 8),
+  (60862726, 'Frantisek Poletin', 33, 'MV', 12),
+  (60897658, 'Gustavs Grigals', 31, 'MV', 13),
+  (60960744, 'Jan Bednar', 30, 'MV', 17),
+  (61009805, 'Hugo Alnefelt', 60, 'MV', 1),
+  (61011727, 'Mantas Armalis', 40, 'MV', 3),
+  (61072734, 'Tim Juel', 31, 'MV', 1),
+  (61073543, 'Jesper Myrenberg', 41, 'MV', 6),
+  (61073586, 'Jakob Crespin', 65, 'MV', 2),
+  (61073605, 'Christoffer Rifalk', 65, 'MV', 3),
+  (61074401, 'Olle Eriksson Ek', 31, 'MV', 5);
+
+insert into pelaaja_tilasto (pelaaja_id, ottelut, maalit, syotot, laukaukset, jaahymin, plusmiinus, peliaika_s) values
+  (21403877, 9, 0, 1, 12, 4, 1, 8989),
+  (21468906, 8, 2, 5, 13, 2, 3, 7560),
+  (21499603, 8, 2, 2, 19, 10, -1, 8317),
+  (21722684, 9, 2, 1, 15, 2, -2, 8551),
+  (21848539, 8, 1, 3, 16, 0, 6, 6946),
+  (21870028, 8, 0, 2, 13, 2, 0, 6702),
+  (22051859, 9, 0, 1, 26, 2, -2, 10210),
+  (22290364, 9, 0, 4, 19, 4, 0, 8445),
+  (22333124, 4, 0, 1, 12, 2, -2, 4341),
+  (22396653, 8, 3, 0, 24, 0, 1, 8348),
+  (22474067, 5, 2, 1, 17, 6, 1, 5835),
+  (22510552, 7, 0, 0, 11, 6, -6, 4699),
+  (22549125, 5, 0, 2, 9, 0, -2, 4272),
+  (22598901, 9, 1, 0, 10, 0, 0, 7639),
+  (22709389, 8, 0, 4, 38, 4, 1, 8971),
+  (22768061, 9, 0, 4, 42, 6, -2, 9938),
+  (22790602, 8, 3, 1, 17, 4, -1, 8194),
+  (22870292, 6, 2, 4, 15, 0, 4, 5891),
+  (22895620, 7, 0, 3, 19, 0, 1, 7393),
+  (22937737, 8, 0, 0, 9, 6, 1, 4627),
+  (22953708, 4, 0, 0, 6, 0, -1, 2241),
+  (23065792, 7, 1, 4, 6, 0, 2, 6531),
+  (23165391, 9, 3, 1, 32, 4, 1, 9203),
+  (23165838, 8, 1, 2, 10, 2, 0, 7864),
+  (23167645, 4, 0, 1, 12, 0, 1, 3083),
+  (23168071, 8, 0, 1, 19, 0, 5, 9074),
+  (23441604, 3, 0, 1, 2, 0, 0, 1825),
+  (23517198, 8, 0, 2, 22, 0, 3, 9115),
+  (23595916, 5, 1, 2, 16, 0, -1, 5453),
+  (23837234, 3, 1, 1, 4, 0, 2, 2552),
+  (23837263, 9, 0, 1, 11, 4, -2, 5920),
+  (23889127, 8, 2, 1, 30, 0, 1, 8264),
+  (23966862, 6, 0, 1, 25, 2, 3, 6543),
+  (24064653, 6, 0, 0, 3, 2, 0, 3523),
+  (24223973, 8, 1, 3, 30, 8, 1, 8340),
+  (24226640, 6, 2, 0, 8, 2, 0, 3807),
+  (24319557, 7, 0, 0, 13, 2, -2, 5822),
+  (24324348, 8, 0, 1, 29, 6, -5, 6627),
+  (24338350, 7, 1, 2, 16, 2, 0, 7015),
+  (24406130, 7, 0, 0, 7, 0, 0, 4022),
+  (24466028, 8, 1, 2, 10, 0, 4, 5944),
+  (24501132, 8, 1, 3, 28, 4, -4, 9952),
+  (24509817, 8, 1, 3, 16, 2, 2, 8387),
+  (24641005, 9, 1, 0, 19, 0, -11, 7829),
+  (24650025, 9, 1, 2, 27, 2, 3, 8682),
+  (24725109, 7, 1, 1, 19, 6, 1, 7190),
+  (24727725, 9, 0, 4, 50, 0, 1, 10911),
+  (24779032, 8, 0, 1, 4, 4, 0, 6933),
+  (24783853, 7, 2, 3, 17, 0, 2, 7088),
+  (24913937, 8, 2, 1, 34, 27, 4, 9115),
+  (24962616, 8, 1, 0, 6, 2, -1, 4884),
+  (25042564, 9, 0, 0, 42, 0, -5, 9407),
+  (25113804, 8, 1, 1, 8, 0, -2, 6535),
+  (25126574, 8, 1, 3, 9, 6, 2, 8852),
+  (25334515, 9, 0, 2, 31, 4, -1, 9596),
+  (25489224, 9, 2, 1, 22, 4, -1, 7227),
+  (25506929, 3, 0, 3, 8, 2, -5, 2624),
+  (25541395, 1, 0, 1, 4, 0, 1, 771),
+  (25556746, 2, 0, 1, 6, 4, 1, 1742),
+  (25567120, 7, 0, 1, 5, 2, -1, 4781),
+  (25657580, 8, 0, 0, 12, 4, 0, 8999),
+  (26590031, 8, 1, 1, 48, 2, -4, 8185),
+  (27023853, 7, 2, 0, 24, 0, 2, 6000),
+  (27355408, 9, 1, 2, 16, 10, -8, 9986),
+  (27471447, 7, 3, 2, 15, 0, 3, 6139),
+  (27752328, 9, 3, 2, 36, 4, -4, 10085),
+  (27841653, 9, 0, 0, 22, 2, 6, 9022),
+  (27854909, 6, 3, 2, 15, 2, -1, 5081),
+  (27900714, 8, 2, 3, 19, 4, 0, 6776),
+  (28262723, 6, 1, 2, 14, 2, -1, 6759),
+  (28436261, 8, 0, 0, 9, 2, -8, 6026),
+  (28471734, 8, 3, 0, 25, 2, 6, 8133),
+  (28506900, 6, 0, 2, 10, 2, 1, 4777),
+  (28696276, 8, 1, 2, 18, 0, -1, 8874),
+  (28897266, 6, 1, 3, 21, 0, 3, 6432),
+  (28905831, 8, 1, 0, 16, 2, 2, 8014),
+  (28948856, 6, 0, 0, 8, 0, -1, 4305),
+  (28967947, 8, 3, 2, 28, 4, 1, 7778),
+  (29028513, 9, 0, 1, 19, 2, -3, 10385),
+  (29658365, 8, 0, 4, 11, 4, 2, 5543),
+  (29658831, 6, 0, 0, 7, 4, 0, 2755),
+  (29670505, 5, 0, 0, 12, 2, -1, 3467),
+  (29695519, 8, 0, 2, 17, 2, -1, 6640),
+  (29780877, 8, 2, 0, 18, 2, 4, 8381),
+  (29782985, 5, 0, 1, 10, 2, 0, 3550),
+  (29783858, 8, 0, 1, 16, 2, -2, 7862),
+  (29864256, 8, 1, 0, 24, 6, -3, 8557),
+  (29870486, 8, 3, 0, 12, 2, 4, 6329),
+  (29914070, 6, 1, 1, 18, 2, 6, 7346),
+  (29934157, 8, 1, 0, 24, 0, 3, 8236),
+  (29936715, 9, 0, 2, 26, 2, 1, 8665),
+  (29937251, 8, 5, 0, 22, 2, 4, 7351),
+  (29942233, 8, 1, 3, 9, 4, -5, 7421),
+  (29942725, 8, 0, 2, 19, 8, 0, 7526),
+  (29948651, 8, 0, 3, 32, 4, 5, 8239),
+  (29969041, 8, 2, 3, 20, 6, 2, 9076),
+  (30010552, 6, 2, 1, 14, 0, 4, 6485),
+  (30356928, 4, 1, 1, 3, 6, 1, 3293),
+  (30417647, 8, 1, 1, 6, 0, -7, 7872),
+  (30434484, 8, 1, 4, 19, 10, 2, 7390),
+  (30636693, 8, 2, 4, 24, 2, 5, 7130),
+  (30639603, 9, 1, 2, 5, 2, 5, 7239),
+  (30644067, 8, 0, 1, 14, 4, 1, 6777),
+  (30687613, 8, 1, 4, 14, 2, 3, 7974),
+  (30707373, 6, 0, 0, 1, 0, 1, 2265),
+  (30712591, 9, 3, 0, 30, 2, -6, 10634),
+  (30728763, 6, 3, 4, 33, 0, 3, 5516),
+  (30730803, 5, 0, 1, 12, 0, -1, 3458),
+  (30731093, 9, 0, 0, 10, 2, -5, 7207),
+  (30738423, 8, 1, 2, 13, 0, 4, 6091),
+  (30739008, 3, 0, 0, 3, 4, -1, 1920),
+  (30793837, 7, 1, 1, 19, 4, 0, 7486),
+  (30832947, 8, 2, 1, 25, 0, -2, 6743),
+  (30851669, 8, 0, 0, 12, 0, -8, 6106),
+  (30951530, 8, 1, 0, 13, 0, 0, 7309),
+  (30984675, 8, 1, 3, 49, 4, -3, 10084),
+  (31046431, 9, 1, 2, 30, 6, -3, 10027),
+  (31110600, 7, 3, 1, 22, 2, -2, 6561),
+  (31275998, 9, 2, 3, 22, 2, -5, 8562),
+  (31296980, 9, 4, 5, 20, 0, 10, 7413),
+  (31411901, 9, 4, 1, 12, 10, 0, 6766),
+  (31508351, 10, 0, 2, 16, 29, 5, 9269),
+  (31519609, 8, 0, 5, 34, 4, -7, 8760),
+  (31531807, 7, 0, 0, 29, 10, -3, 6723),
+  (31539993, 3, 0, 1, 2, 2, -1, 1954),
+  (31569277, 9, 2, 1, 16, 2, 2, 7863),
+  (31574013, 8, 2, 5, 26, 0, 2, 8040),
+  (31578145, 7, 2, 3, 25, 0, -1, 7158),
+  (31585390, 8, 2, 2, 36, 4, -2, 11384),
+  (31632421, 8, 1, 1, 10, 0, 2, 6927),
+  (31773199, 8, 1, 2, 7, 2, -1, 6081),
+  (31803661, 8, 1, 4, 19, 4, 1, 8516),
+  (31809869, 5, 0, 1, 13, 4, 0, 4289),
+  (31835642, 8, 1, 5, 24, 4, -1, 7972),
+  (31848134, 6, 0, 2, 6, 0, -3, 3927),
+  (31886905, 9, 1, 0, 17, 2, -5, 8962),
+  (31896306, 9, 1, 2, 38, 2, -2, 8505),
+  (31905381, 5, 0, 0, 2, 0, 0, 2909),
+  (31927592, 8, 0, 1, 10, 0, -3, 6035),
+  (32033595, 8, 0, 1, 16, 2, 2, 9697),
+  (32167539, 8, 2, 1, 19, 2, 0, 6855),
+  (32194874, 7, 0, 4, 13, 0, 3, 5298),
+  (32219869, 9, 0, 1, 19, 27, 1, 9817),
+  (32269686, 8, 2, 3, 27, 2, -4, 8707),
+  (32294910, 7, 0, 2, 16, 2, -1, 4641),
+  (32300435, 5, 0, 0, 6, 0, 1, 2714),
+  (32378409, 9, 1, 1, 18, 4, -2, 7159),
+  (32419009, 5, 0, 0, 3, 12, 0, 4442),
+  (32470776, 1, 0, 0, 3, 0, 0, 485),
+  (32551174, 4, 0, 2, 5, 2, 1, 4754),
+  (32555154, 8, 0, 5, 15, 6, 5, 7183),
+  (32558931, 3, 0, 0, 2, 2, 0, 1276),
+  (32576829, 8, 0, 0, 12, 2, -2, 4817),
+  (32578063, 8, 2, 2, 22, 0, 3, 6345),
+  (32619919, 8, 0, 2, 19, 2, 3, 6572),
+  (32675788, 8, 4, 4, 24, 2, 0, 8431),
+  (32681170, 8, 0, 0, 17, 0, 5, 7157),
+  (32701115, 8, 3, 1, 22, 4, 0, 8173),
+  (32713394, 1, 0, 0, 4, 0, 0, 1030),
+  (32766066, 2, 0, 0, 1, 0, 0, 948),
+  (32814523, 7, 0, 0, 7, 0, 4, 2850),
+  (32869811, 8, 3, 3, 27, 4, 2, 8033),
+  (32873373, 8, 2, 1, 17, 0, 1, 6690),
+  (32915134, 7, 0, 2, 6, 2, 1, 4651),
+  (32919839, 3, 0, 0, 0, 0, 0, 1286),
+  (32924510, 8, 0, 1, 16, 6, -1, 8132),
+  (32935871, 6, 2, 1, 8, 2, 1, 4345),
+  (33150613, 6, 0, 2, 11, 2, 0, 3354),
+  (33209030, 6, 3, 4, 12, 8, 5, 5906),
+  (33254027, 7, 0, 0, 11, 0, -4, 3613),
+  (33296797, 7, 1, 2, 20, 0, -2, 7501),
+  (33296946, 8, 4, 5, 16, 2, 1, 8550),
+  (33373610, 9, 1, 0, 20, 8, -10, 9434),
+  (33388168, 5, 0, 1, 4, 0, 1, 3180),
+  (33401427, 7, 0, 1, 8, 0, 2, 6201),
+  (33410418, 3, 1, 1, 6, 0, 1, 1682),
+  (33410832, 1, 0, 0, 0, 0, 0, 320),
+  (33424682, 8, 0, 4, 17, 4, 2, 10321),
+  (33433602, 3, 0, 0, 3, 0, -2, 2123),
+  (33472003, 9, 2, 2, 18, 2, -5, 6183),
+  (33490124, 2, 1, 0, 7, 2, 0, 2292),
+  (33494007, 3, 0, 0, 8, 4, 0, 1592),
+  (33502478, 5, 0, 0, 14, 2, -4, 4356),
+  (33517816, 1, 0, 0, 4, 0, 0, 949),
+  (33549965, 10, 1, 2, 18, 4, 2, 11348),
+  (33562188, 4, 0, 1, 8, 2, 2, 3266),
+  (33654423, 9, 2, 1, 16, 2, 0, 5965),
+  (33706012, 4, 1, 0, 8, 0, 0, 1976),
+  (33835501, 9, 1, 0, 4, 0, 1, 6443),
+  (33848019, 2, 0, 0, 2, 0, 0, 1606),
+  (33863780, 10, 2, 6, 14, 4, 4, 8982),
+  (33866651, 7, 3, 1, 15, 4, 1, 7648),
+  (34081477, 8, 1, 3, 27, 2, -1, 10584),
+  (34118968, 8, 0, 1, 24, 2, -4, 7026),
+  (34132533, 9, 2, 3, 27, 4, 0, 9645),
+  (34250949, 6, 1, 2, 13, 2, 2, 5692),
+  (34254136, 9, 0, 0, 16, 0, -5, 6924),
+  (34323261, 6, 1, 5, 8, 6, 0, 6203),
+  (34373431, 3, 0, 0, 3, 0, -1, 1204),
+  (34394517, 6, 0, 1, 6, 2, 0, 2469),
+  (34397653, 2, 0, 0, 5, 0, -4, 1235),
+  (34427772, 4, 1, 0, 5, 4, 1, 2292),
+  (34470143, 1, 0, 0, 0, 0, 0, 364),
+  (34471692, 3, 0, 0, 0, 2, -1, 1383),
+  (34486315, 3, 0, 0, 7, 0, 0, 1311),
+  (34570580, 1, 0, 0, 1, 0, 0, 750),
+  (34589827, 2, 0, 1, 3, 0, -2, 2429),
+  (34601572, 8, 0, 2, 19, 4, -1, 7869),
+  (40003574, 7, 4, 0, 26, 39, 1, 7607),
+  (40005133, 9, 0, 0, 23, 25, -5, 8956),
+  (40005288, 7, 0, 0, 8, 4, 0, 5039),
+  (40005621, 8, 1, 4, 32, 0, 0, 8560),
+  (40006279, 10, 1, 4, 22, 4, 7, 10029),
+  (40007991, 8, 2, 0, 9, 2, 2, 5735),
+  (40009767, 8, 0, 0, 9, 2, -4, 6892),
+  (40010941, 6, 0, 0, 10, 0, -2, 4962),
+  (40015008, 9, 0, 0, 14, 4, -2, 6024),
+  (40032907, 4, 0, 0, 3, 0, -1, 2815),
+  (40036062, 4, 2, 1, 9, 0, 2, 2349),
+  (40036186, 8, 0, 1, 7, 2, 2, 6307),
+  (40036871, 10, 2, 1, 9, 0, 2, 6907),
+  (40037465, 1, 0, 0, 2, 0, -2, 441),
+  (40039427, 4, 0, 0, 3, 2, -2, 2394),
+  (40040845, 6, 1, 0, 6, 0, -2, 4831),
+  (40040956, 7, 1, 1, 19, 27, -4, 6636),
+  (40046421, 6, 0, 0, 1, 0, 0, 2902),
+  (40046575, 8, 0, 3, 32, 0, 1, 7347),
+  (40048503, 5, 0, 2, 11, 0, 1, 4531),
+  (40049925, 6, 1, 7, 15, 0, 3, 6250),
+  (40050351, 8, 3, 1, 24, 4, 4, 7357),
+  (40053029, 1, 0, 0, 1, 0, 0, 240),
+  (40054832, 7, 0, 0, 10, 2, -4, 4858),
+  (40055581, 9, 0, 2, 14, 4, -2, 6387),
+  (40055660, 8, 1, 1, 20, 2, 3, 7217),
+  (40065098, 4, 2, 0, 5, 0, 0, 2867),
+  (40068297, 6, 0, 0, 10, 0, -1, 2119),
+  (40068762, 3, 0, 0, 1, 2, 1, 1966),
+  (40069442, 9, 0, 4, 5, 0, 2, 7224),
+  (40076231, 8, 2, 0, 5, 2, 2, 3893),
+  (40079819, 6, 1, 1, 7, 2, 1, 4479),
+  (40101174, 9, 0, 3, 23, 0, -6, 7202),
+  (40101227, 1, 0, 0, 0, 2, -1, 287),
+  (40102451, 8, 0, 0, 1, 0, 4, 3017),
+  (40109642, 2, 0, 1, 6, 2, 2, 1893),
+  (40113846, 7, 2, 0, 14, 4, 0, 6507),
+  (40114901, 8, 0, 0, 9, 2, -2, 5537),
+  (40115108, 9, 0, 1, 8, 33, 0, 7931),
+  (40115682, 8, 0, 2, 31, 2, 5, 7804),
+  (40117195, 5, 0, 0, 1, 4, 0, 2701),
+  (40118855, 7, 0, 2, 7, 4, 1, 3781),
+  (40121233, 4, 0, 0, 3, 4, -2, 2385),
+  (40122756, 2, 0, 0, 2, 0, -1, 742),
+  (40129460, 4, 0, 0, 4, 25, 0, 3618),
+  (40130418, 8, 1, 2, 14, 0, 3, 7478),
+  (40132448, 2, 0, 0, 1, 2, 1, 1263),
+  (40141123, 1, 0, 0, 1, 0, -1, 455),
+  (40149909, 3, 1, 0, 4, 4, 0, 1967),
+  (40172010, 8, 0, 0, 17, 0, -6, 7547),
+  (40174123, 2, 0, 0, 3, 0, 0, 1283),
+  (40175796, 1, 0, 0, 0, 0, -2, 174),
+  (40180881, 3, 0, 0, 1, 0, 0, 1648),
+  (40188462, 6, 1, 0, 3, 6, 1, 3050),
+  (40215681, 7, 1, 3, 19, 4, -2, 7223),
+  (40217713, 7, 0, 1, 9, 0, -1, 3703),
+  (40226086, 8, 0, 0, 9, 0, -1, 6246),
+  (40233496, 1, 0, 1, 0, 2, 1, 247),
+  (40272721, 2, 0, 0, 2, 0, -1, 1093),
+  (40281297, 7, 0, 0, 17, 0, 1, 3695),
+  (40289276, 9, 2, 0, 25, 4, 3, 5920),
+  (40316240, 8, 0, 1, 19, 4, 0, 5237),
+  (40317139, 6, 0, 0, 8, 2, -1, 1874),
+  (40320919, 2, 0, 0, 3, 0, 0, 901),
+  (40373820, 9, 1, 1, 23, 2, 2, 6602),
+  (40382966, 8, 1, 4, 18, 4, 3, 7650),
+  (40391496, 1, 0, 0, 1, 0, 0, 527),
+  (40394023, 1, 0, 0, 1, 0, 0, 221),
+  (40431875, 7, 0, 3, 4, 0, 0, 8094),
+  (40432388, 8, 0, 0, 7, 0, -1, 5092),
+  (40432390, 2, 0, 0, 3, 0, -2, 936),
+  (60342512, 6, 1, 2, 22, 2, 0, 6041),
+  (60342516, 8, 0, 0, 12, 4, -3, 6891),
+  (60348440, 5, 0, 0, 14, 0, -2, 5360),
+  (60351425, 9, 0, 3, 43, 0, -7, 12264),
+  (60351426, 8, 0, 6, 40, 2, -1, 9468),
+  (60352766, 5, 1, 2, 1, 0, 3, 2342),
+  (60360584, 8, 1, 1, 14, 25, -3, 5140),
+  (60361530, 8, 0, 3, 17, 0, 5, 7856),
+  (60374697, 8, 1, 1, 26, 2, 0, 4428),
+  (60456415, 10, 1, 3, 16, 8, -1, 8594),
+  (60464071, 7, 0, 0, 2, 0, -1, 4628),
+  (60540148, 8, 1, 0, 15, 33, 3, 7858),
+  (60544384, 8, 0, 4, 19, 0, -2, 9442),
+  (60544745, 9, 0, 4, 15, 4, -1, 7396),
+  (60544772, 7, 3, 2, 27, 2, 3, 7413),
+  (60578087, 8, 0, 0, 24, 25, -4, 7150),
+  (60580517, 8, 1, 1, 17, 8, 0, 8556),
+  (60619008, 6, 0, 0, 12, 6, -1, 5712),
+  (60658794, 8, 0, 2, 22, 2, 1, 7967),
+  (60659010, 7, 0, 1, 15, 6, 0, 5870),
+  (60660278, 8, 4, 4, 34, 8, -1, 8765),
+  (60661835, 8, 0, 3, 21, 0, 1, 6577),
+  (60662386, 7, 2, 1, 26, 0, -4, 7611),
+  (60671583, 5, 0, 0, 0, 0, 0, 2130),
+  (60705422, 7, 0, 2, 20, 4, -5, 6677),
+  (60716456, 8, 0, 3, 29, 2, -4, 8333),
+  (60744044, 8, 1, 1, 24, 2, -1, 9032),
+  (60744048, 9, 0, 1, 21, 6, -1, 9022),
+  (60744050, 9, 1, 0, 22, 4, -6, 9200),
+  (60744055, 9, 0, 1, 26, 4, -3, 10143),
+  (60757491, 2, 0, 0, 4, 0, -1, 1438),
+  (60760697, 6, 2, 1, 12, 0, 2, 6211),
+  (60760867, 8, 2, 0, 41, 4, -1, 8717),
+  (60761513, 7, 1, 2, 21, 2, 0, 5753),
+  (60762062, 8, 0, 2, 26, 25, 1, 8966),
+  (60794693, 8, 0, 0, 26, 0, 0, 7940),
+  (60799830, 9, 4, 7, 64, 2, -3, 10143),
+  (60807848, 8, 0, 0, 21, 2, -1, 8546),
+  (60809982, 8, 3, 3, 23, 2, -3, 8964),
+  (60823918, 6, 1, 3, 17, 4, 4, 7295),
+  (60860218, 10, 3, 2, 21, 2, 1, 9677),
+  (60860278, 8, 0, 1, 14, 2, 1, 6351),
+  (60861292, 8, 2, 3, 32, 6, -1, 9597),
+  (60866735, 9, 0, 5, 31, 12, 1, 9873),
+  (60866738, 7, 0, 1, 10, 4, 2, 5794),
+  (60898910, 10, 0, 13, 29, 6, 6, 13836),
+  (60899622, 9, 5, 2, 33, 4, 2, 7985),
+  (60902372, 7, 1, 4, 21, 2, -1, 7835),
+  (60904682, 8, 0, 0, 18, 0, 1, 8409),
+  (60905049, 8, 1, 2, 17, 6, 1, 8303),
+  (60907490, 6, 2, 4, 21, 2, 0, 6127),
+  (60923647, 7, 0, 3, 13, 6, 3, 7102),
+  (60952399, 8, 1, 3, 31, 0, -5, 8351),
+  (60953549, 9, 0, 2, 24, 31, 4, 9796),
+  (60954318, 5, 0, 0, 5, 0, 0, 3647),
+  (60954325, 8, 1, 5, 28, 0, -3, 8974),
+  (60954533, 7, 0, 3, 13, 2, 1, 6702),
+  (60960420, 8, 0, 4, 33, 4, 1, 9148),
+  (60960461, 8, 4, 4, 52, 10, 1, 8862),
+  (60960731, 10, 5, 1, 24, 0, 6, 11967),
+  (60960736, 10, 1, 1, 12, 29, 2, 9564),
+  (60960748, 8, 2, 3, 13, 0, 2, 7733),
+  (60962764, 8, 0, 1, 5, 27, -3, 6124),
+  (60962804, 6, 1, 6, 16, 0, 0, 7112),
+  (60963285, 8, 3, 5, 51, 2, 0, 9311),
+  (60963326, 8, 1, 0, 13, 4, -1, 6616),
+  (60972169, 8, 4, 7, 29, 2, 5, 7678),
+  (61017171, 2, 0, 0, 8, 2, 0, 2386),
+  (61018161, 8, 1, 3, 27, 4, 1, 8118),
+  (61026835, 10, 3, 4, 22, 0, -1, 11692),
+  (61029234, 9, 1, 3, 28, 6, 0, 10549),
+  (61032982, 8, 0, 1, 11, 27, -1, 8069),
+  (61067270, 9, 2, 1, 36, 6, 5, 10594),
+  (61067273, 9, 2, 2, 39, 2, 0, 8675),
+  (61068162, 8, 1, 0, 12, 0, -1, 6338),
+  (61069904, 8, 2, 2, 19, 4, 0, 5921),
+  (61073286, 8, 1, 3, 19, 6, -1, 9147),
+  (61073530, 8, 0, 1, 8, 2, 2, 7899),
+  (61073531, 8, 2, 2, 18, 4, 1, 7229),
+  (61073532, 8, 2, 3, 16, 6, 2, 6939),
+  (61073533, 2, 0, 0, 4, 0, 1, 1883),
+  (61073535, 10, 4, 1, 31, 0, -2, 9341),
+  (61073544, 10, 4, 8, 39, 0, 4, 10391),
+  (61073563, 8, 1, 1, 25, 4, -2, 7565),
+  (61073564, 6, 2, 1, 24, 4, -2, 5719),
+  (61073565, 7, 1, 0, 12, 2, 3, 5672),
+  (61073566, 8, 1, 4, 24, 4, 3, 7881),
+  (61073579, 1, 0, 0, 0, 0, 0, 267),
+  (61073590, 8, 2, 0, 19, 0, -4, 7543),
+  (61073592, 8, 0, 0, 9, 2, -4, 5637),
+  (61073594, 7, 0, 2, 19, 2, -2, 5875),
+  (61073595, 8, 2, 2, 19, 4, -5, 8454),
+  (61073597, 8, 0, 6, 17, 0, 1, 8217),
+  (61073929, 9, 0, 2, 28, 2, -6, 8966),
+  (61073932, 9, 3, 1, 42, 0, -6, 9522),
+  (61073933, 3, 1, 1, 8, 2, -1, 2996),
+  (61073936, 9, 1, 1, 13, 0, -2, 7903),
+  (61073937, 9, 0, 3, 22, 18, -6, 9805),
+  (61074020, 8, 2, 3, 29, 8, -3, 8475),
+  (61074186, 6, 0, 1, 14, 2, 5, 6254),
+  (61074188, 6, 3, 4, 18, 2, 3, 5189),
+  (61074400, 9, 1, 1, 11, 14, -6, 8589),
+  (61080607, 9, 3, 1, 32, 12, 2, 8788),
+  (61081277, 9, 2, 8, 39, 4, -1, 9766),
+  (61081527, 3, 1, 0, 6, 0, 2, 2739),
+  (61081803, 8, 1, 2, 12, 4, 1, 7941),
+  (61081805, 8, 0, 1, 8, 2, -1, 5772),
+  (61081809, 6, 0, 4, 13, 0, 0, 5827),
+  (61082273, 8, 0, 1, 18, 6, -1, 8919),
+  (61082783, 8, 3, 5, 24, 0, -1, 9203),
+  (61083288, 8, 0, 5, 16, 2, 4, 6872),
+  (61083362, 8, 0, 2, 32, 4, -1, 8860),
+  (61083365, 8, 2, 3, 15, 0, 2, 6491),
+  (61084035, 8, 4, 1, 35, 0, 8, 9005),
+  (61090984, 9, 1, 1, 22, 2, 2, 8156),
+  (61092600, 6, 0, 1, 11, 6, -1, 3829),
+  (100046744, 8, 1, 0, 25, 0, -3, 6734);
+
+insert into maalivahti_tilasto (pelaaja_id, ottelut, torjunnat, paastetyt, peliaika_s) values
+  (21589720, 8, 165, 14, 26032),
+  (21919594, 5, 93, 12, 17910),
+  (22558763, 1, 10, 2, 2378),
+  (22993098, 3, 64, 6, 10805),
+  (23249408, 4, 87, 7, 14400),
+  (23786437, 4, 77, 14, 12015),
+  (24158200, 6, 102, 11, 21071),
+  (25113956, 2, 31, 3, 6000),
+  (27843800, 1, 25, 4, 3502),
+  (29924154, 3, 48, 10, 8336),
+  (29933802, 4, 77, 12, 11806),
+  (30117507, 8, 141, 15, 28456),
+  (31267715, 5, 110, 16, 13470),
+  (31635062, 2, 46, 5, 7157),
+  (31915960, 2, 34, 5, 4943),
+  (32581335, 2, 40, 2, 7108),
+  (33502782, 5, 138, 6, 18339),
+  (40050277, 7, 105, 14, 22536),
+  (40056206, 6, 139, 10, 20452),
+  (40103808, 1, 17, 2, 3504),
+  (40107053, 7, 167, 18, 23702),
+  (40115271, 1, 15, 2, 3554),
+  (40130882, 1, 19, 4, 3600),
+  (40176719, 6, 132, 8, 21822),
+  (40405138, 1, 24, 6, 3600),
+  (60462059, 1, 17, 1, 3600),
+  (60660609, 7, 139, 16, 25047),
+  (60760868, 5, 107, 12, 17626),
+  (60862726, 1, 9, 3, 3551),
+  (60897658, 3, 53, 5, 11063),
+  (60960744, 7, 128, 14, 24025),
+  (61009805, 5, 92, 14, 14614),
+  (61011727, 5, 129, 5, 17994),
+  (61072734, 4, 93, 12, 14071),
+  (61073543, 9, 208, 17, 32403),
+  (61073586, 2, 36, 7, 5012),
+  (61073605, 3, 59, 7, 10696),
+  (61074401, 3, 34, 8, 6211);
+
+commit;
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-asm.js"></script>
+<script>
+{
+const AB={'HIFK':'IFK','HPK':'HPK','Ilves':'ILV','JYP':'JYP','Jokerit':'JOK','Jukurit':'JUK','K-Espoo':'KES','KalPa':'KAL','KooKoo':'KOO','Kärpät':'KÄR','Lukko':'LUK','Pelicans':'PEL','SaiPa':'SAI','Sport':'SPO','TPS':'TPS','Tappara':'TAP','Ässät':'ÄSS'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pv=d=>{const [y,m,a]=String(d).split('-').map(Number);const w=['SU','MA','TI','KE','TO','PE','LA'][new Date(y,m-1,a).getDay()];return `${w} ${a}.${m}.`};
+const nf=n=>Number(n).toLocaleString('fi-FI');
+const J=`from ottelu o
+join joukkue k on o.kotijoukkue_id = k.joukkue_id
+join joukkue v on o.vierasjoukkue_id = v.joukkue_id
+join tulos t on o.tulos_id = t.tulos_id`;
+const SEL=`select o.ottelu_id as Nro,
+       o.ottelupaiva as Pelipäivä,
+       k.kotipaikka as Pelipaikkakunta,
+       k.nimi as Kotijoukkue,
+       t.koti_maalit as Kotimaalit,
+       v.nimi as Vierasjoukkue,
+       t.vieras_maalit as Vierasmaalit,
+       t.ratkaisutapa as Ratkaisutapa,
+       o.yleisomaara as Yleisö
+${J}`;
+const V=[
+ {id:'viikko',tab:'Viikko 21.–27.9.',title:'Viikon 39 ottelut',note:'Maanantaina 21.9. ei pelattu.',kind:'cards',
+  sql:`${SEL}\nwhere o.ottelupaiva between '2026-09-21' and '2026-09-27'\norder by o.ottelupaiva, o.ottelu_id;`},
+ {id:'tappara',tab:'Tapparan kotiottelut',title:'Tappara kotonaan Tampereella',kind:'cards',
+  sql:`${SEL}\nwhere k.nimi = 'Tappara'\norder by o.ottelupaiva;`},
+ {id:'tampere',tab:'Tampereen ottelut',title:'Kaikki tamperelaisten ottelut',note:'Ilves ja Tappara, koti tai vieras.',kind:'cards',
+  sql:`${SEL}\nwhere k.kotipaikka = 'Tampere' or v.kotipaikka = 'Tampere'\norder by o.ottelupaiva, o.ottelu_id;`},
+ {id:'joukkue',tab:'Ottelut',title:'Joukkueen ottelut',kind:'cards',param:true,
+  sql:`${SEL}\nwhere k.nimi = ? or v.nimi = ?\norder by o.ottelupaiva;`},
+ {id:'ratkaisu',tab:'Ratkaisutavat',title:'Miten ottelut ratkesivat',kind:'big',
+  sql:`select ratkaisutapa as Ratkaisutapa,\n       count(*) as Otteluita\nfrom tulos\ngroup by ratkaisutapa\norder by Otteluita desc;`},
+ {id:'yleiso',tab:'Kotiyleisöt',title:'Kotiotteluiden keskiyleisö',note:'JYP puuttuu: sillä ei ollut syyskuussa kotiotteluita.',kind:'bars',
+  sql:`select k.nimi as Joukkue,\n       count(*) as Kotiotteluita,\n       round(avg(o.yleisomaara)) as Keskiyleisö\nfrom ottelu o\njoin joukkue k on o.kotijoukkue_id = k.joukkue_id\ngroup by k.joukkue_id\norder by Keskiyleisö desc;`},
+ {id:'nollat',tab:'Nollapelit',title:'Vierasjoukkue jäi ilman maalia',kind:'cards',
+  sql:`${SEL}\nwhere t.vieras_maalit = 0\norder by o.ottelupaiva;`},
+ {id:'pelaajat',tab:'Pelaajat',title:'Pelaajatilastot',kind:'team',param:true,one:true,
+  sql:`select p.numero as Nro, p.nimi as Pelaaja, p.pelipaikka as Pp,\n       t.ottelut as O, t.maalit as M, t.syotot as S,\n       t.maalit + t.syotot as P, t.plusmiinus as "+/-",\n       t.laukaukset as L, t.jaahymin as J\nfrom pelaaja p\njoin pelaaja_tilasto t on t.pelaaja_id = p.pelaaja_id\njoin joukkue j on j.joukkue_id = p.joukkue_id\nwhere j.nimi = ?\norder by P desc, M desc, O desc;`}
+];
+const TS=`with s as (
+  select o.joukkue_id,
+         avg(o.laukaukset) as lauk,
+         100.0 * sum(o.yv_maalit) / sum(o.yv_tilanteet) as yv,
+         100.0 - 100.0 * sum(v.yv_maalit) / sum(v.yv_tilanteet) as av,
+         sum(o.yv_maalit) as yvm, sum(o.yv_tilanteet) as yvt,
+         sum(v.yv_maalit) as avm, sum(v.yv_tilanteet) as avt
+  from ottelu_tilasto o
+  join ottelu_tilasto v on v.ottelu_id = o.ottelu_id and v.joukkue_id <> o.joukkue_id
+  group by o.joukkue_id)
+select j.nimi as Joukkue, s.*,
+       rank() over (order by lauk desc) as rl,
+       rank() over (order by yv desc) as ry,
+       rank() over (order by av desc) as ra
+from s join joukkue j on j.joukkue_id = s.joukkue_id;`;
+const GS=`select p.numero as Nro, p.nimi as Pelaaja, m.ottelut as O,
+       round(100.0 * m.torjunnat / (m.torjunnat + m.paastetyt), 1) as Tp,
+       round(60.0 * m.paastetyt / (m.peliaika_s / 60.0), 2) as PMK
+from maalivahti_tilasto m join pelaaja p on p.pelaaja_id = m.pelaaja_id
+join joukkue j on j.joukkue_id = p.joukkue_id
+where j.nimi = ? order by m.ottelut desc;`;
+const $=id=>document.getElementById(id);
+let db=null,cur=V[0],team='Tappara',data=[],sel=0;
+const tb=v=>`<button class="tab" role="tab" type="button" id="t-${v.id}" aria-selected="false">${esc(v.tab)}</button>`;
+$('tabs').innerHTML=`<div class="tg" role="group" aria-label="Harjoitustyön kyselyt"><span class="tgl">Kyselyt</span>${V.filter(v=>!v.param).map(tb).join('')}</div><div class="tg tg2" role="group" aria-labelledby="tgT"><span class="tgl" id="tgT">Tappara</span>${V.filter(v=>v.param).map(tb).join('')}</div>`;
+const rows=(sql,p=[])=>{const st=db.prepare(sql);st.bind(p);const r=[];while(st.step())r.push(st.getAsObject());st.free();return r};
+const num=v=>`<span class="n"><span>${esc(v)}</span></span>`;
+const lights=r=>`<div class="lights"><span class="lt ${r.Ratkaisutapa==='varsinainen peliaika'?'on':''}"><i></i>60 min</span><span class="lt ${r.Ratkaisutapa==='jatkoaika'?'on':''}"><i></i>JA</span><span class="lt ${r.Ratkaisutapa==='voittolaukauskilpailu'?'on':''}"><i></i>VL</span></div>`;
+const board=(r,big)=>{const h=r.Kotimaalit,a=r.Vierasmaalit;return `
+ <div class="scr">
+  <div class="lbl"><span>KOTI</span><span>${esc(pv(r.Pelipäivä))} ${esc(String(r.Pelipaikkakunta).toUpperCase())}</span><span>VIERAS</span></div>
+  <div class="row">
+   <div class="tm ${h<a?'lo':''}">${esc(AB[r.Kotijoukkue]||r.Kotijoukkue)}</div>
+   <div class="dg" aria-label="Tulos ${h}–${a}">${num(h)}<span class="dash">-</span>${num(a)}</div>
+   <div class="tm r ${a<h?'lo':''}">${esc(AB[r.Vierasjoukkue]||r.Vierasjoukkue)}</div>
+  </div>
+  ${big?`<div class="full"><span>${esc(r.Kotijoukkue)}</span><span>${esc(r.Vierasjoukkue)}</span></div>`:''}
+  <div class="lbl" style="align-items:center">${lights(r)}<span class="tick">Yleisö ${nf(r.Yleisö)}</span></div>
+ </div>`};
+const pct=x=>(Math.round(x*10)/10).toLocaleString('fi-FI');
+const teamView=r=>{
+ const s=rows(TS).find(x=>x.Joukkue===team);const g=rows(GS,[team]);
+ const box=(v,l,t)=>`<div class="hs"><div class="scr"><div class="lbl"><span>${l}</span></div><div class="dg"><span class="n w" data-g="${String(v).replace(/\d/g,'8')}"><span>${esc(v)}</span></span></div><div class="lbl"><span class="tick">${t}</span></div></div></div>`;
+ const trio=s?`<div class="trio">${box(pct(s.lauk),'Laukaukset / ottelu',`${s.rl}. / 17`)}${box(pct(s.yv),'Ylivoima %',`${s.yvm}/${s.yvt} · ${s.ry}. / 17`)}${box(pct(s.av),'Alivoima %',`${s.avm}/${s.avt} päästetty · ${s.ra}. / 17`)}</div>`:'';
+ const pr=r.map(x=>`<tr><td>${esc(x.Nro??'')}</td><td>${esc(x.Pelaaja)}</td><td>${esc(x.Pp)}</td><td>${x.O}</td><td>${x.M}</td><td>${x.S}</td><td class="p">${x.P}</td><td>${x['+/-']>0?'+':''}${x['+/-']}</td><td>${x.L}</td><td>${x.J}</td></tr>`).join('');
+ const gr=g.map(x=>`<tr class="mv"><td>${esc(x.Nro??'')}</td><td>${esc(x.Pelaaja)}</td><td>MV</td><td>${x.O}</td><td colspan="3">Torjunta ${pct(x.Tp)} %</td><td colspan="3">PMK ${pct(x.PMK)}</td></tr>`).join('');
+ return `${trio}<div class="roster"><div class="rhead"><div><h3>Pistepörssi</h3><small>${esc(team)} · syyskuu 2026</small></div><img src="legs.webp" alt="" width="700" height="462"></div><div class="rwrap"><table><caption>O ottelut · M maalit · S syötöt · P pisteet · L laukausyritykset · J jäähyminuutit</caption><thead><tr><th>Nro</th><th>Pelaaja</th><th>Pp</th><th>O</th><th>M</th><th>S</th><th>P</th><th>+/-</th><th>L</th><th>J</th></tr></thead><tbody>${pr}${gr}</tbody></table></div></div>`};
+const hero=()=>{const r=data[sel];$('hero').innerHTML=r?`<div class="hs main" aria-live="polite"><div class="cap">Liiga <b>·</b> Ottelu ${esc(r.Nro)} <b>·</b> Syyskuu 2026</div>${board(r,true)}</div>`:''};
+const show=v=>{
+ cur=v;sel=0;$('tgT').textContent=team;
+ for(const x of V)$('t-'+x.id).setAttribute('aria-selected',String(x===v));
+ const r=rows(v.sql,v.param?(v.one?[team]:[team,team]):[]);
+ data=v.kind==='cards'?r:[];
+ $('vt').textContent=v.param?(v.one?`${team}: pelaajat`:`${team}: syyskuun ottelut`):v.title;
+ for(const b of $('strip').querySelectorAll('button'))b.setAttribute('aria-pressed',String(!!v.param&&b.dataset.t===team));
+ $('vn').textContent=v.kind==='cards'&&r.length?`${v.note?v.note+' ':''}Valitse ottelu, niin se nousee päätauluun.`:(v.note||'');
+ let h='';
+ if(!r.length)h='<p class="empty">Kysely ei palauttanut rivejä.</p>';
+ else if(v.kind==='cards')h=`<div class="grid">${r.map((x,i)=>`<button type="button" class="hs mini" data-i="${i}" aria-pressed="${i===0}">${board(x,false)}</button>`).join('')}</div>`;
+ else if(v.kind==='big'){const tot=r.reduce((s,x)=>s+x.Otteluita,0);h=`<div class="big">${r.map(x=>`<div class="hs"><div class="scr"><div class="lbl"><span>${esc(String(x.Ratkaisutapa).toUpperCase())}</span></div><div class="dg">${num(x.Otteluita)}</div><div class="lbl"><span class="tick">${Math.round(x.Otteluita/tot*100)} % otteluista</span></div></div></div>`).join('')}</div>`}
+ else if(v.kind==='team'){h=teamView(r)}
+ else{const mx=Math.max(...r.map(x=>x.Keskiyleisö));h=`<div class="hs"><div class="scr bars">${r.map(x=>`<div class="bar"><span class="t">${esc(AB[x.Joukkue]||x.Joukkue)}</span><i style="width:${(x.Keskiyleisö/mx*100).toFixed(1)}%" title="${esc(x.Joukkue)}"></i><span class="v">${nf(x.Keskiyleisö)}</span></div>`).join('')}</div></div>`}
+ $('out').innerHTML=h;hero();
+ $('code').textContent=v.param?v.sql.replace('?',`'${team}'`).replace('?',`'${team}'`):v.sql;
+ if(v.param)$('vn').textContent=(v.kind==='team'?'Syyskuun ottelut. ':'')+'Vaihda joukkuetta yläosan nimiriviltä.'+(v.kind==='cards'&&r.length?' Valitse ottelu, niin se nousee päätauluun.':'');
+ $('rows').textContent=String(r.length);$('fV').textContent=v.param?`${team}: ottelut`:v.tab;$('fT').textContent=[...new Set((v.sql.match(/\b(?:from|join)\s+(\w+)/gi)||[]).map(x=>x.split(/\s+/)[1]))].join(', ');
+ try{history.replaceState(null,'','#'+v.id)}catch(e){}
+};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(V.find(v=>'t-'+v.id===b.id))});
+$('out').addEventListener('click',e=>{const b=e.target.closest('.mini');if(!b)return;sel=+b.dataset.i;for(const m of document.querySelectorAll('.mini'))m.setAttribute('aria-pressed',String(m===b));hero();$('hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Kopioitu'}catch(e){$('copy').textContent='Kopiointi ei onnistunut'}setTimeout(()=>$('copy').textContent='Kopioi kysely',1600)});
+
+$('strip').innerHTML=Object.entries(AB).map(([n,a])=>`<button type="button" data-t="${esc(n)}" aria-pressed="false" aria-label="${esc(n)}">${esc(a)}</button>`).join('');
+$('strip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!db)return;team=b.dataset.t;show(cur&&cur.param?cur:V.find(v=>v.id==='pelaajat'));document.querySelector('.ctl').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+if(typeof initSqlJs!=='function'){$('load').textContent='SQLite-kirjasto ei latautunut. Lataa sivu uudelleen.'}
+else initSqlJs().then(S=>{
+ db=new S.Database();
+ db.exec($('ddl').textContent);
+ const q=s=>rows(s)[0].n;
+ $('sJ').textContent=q('select count(*) n from joukkue');
+ $('sO').textContent=q('select count(*) n from ottelu');
+ $('sM').textContent=q('select sum(koti_maalit+vieras_maalit) n from tulos');
+ const h=location.hash.slice(1);show(V.find(v=>v.id===h)||V[0]);
+}).catch(e=>{$('load').textContent='Tietokannan avaaminen epäonnistui: '+e.message});
+}
+</script>
+</body>
+</html>
